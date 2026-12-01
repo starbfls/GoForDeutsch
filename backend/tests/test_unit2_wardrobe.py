@@ -164,3 +164,30 @@ class ShoppingTests(unittest.TestCase):
         with self.store.connection() as db: db.execute("DROP TRIGGER reject_reward_outfit")
         self.assertTrue(submit_turn(self.store,body,self.who)["completed"])
         self.assertTrue(self.repo.snapshot(self.who)["shop_unlocked"])
+
+
+    def test_premium_baseball_purchase_uses_480_coins_and_is_idempotent(self):
+        with self.assertRaises(HTTPException) as caught:
+            self.repo.equip(self.who, "baseball-uniform")
+        self.assertEqual(caught.exception.status_code, 403)
+        self.through(12)
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(lambda _: self.repo.purchase(self.who, "baseball-uniform"), range(12)))
+        data = self.repo.snapshot(self.who)
+        item = next(i for i in data["catalog"] if i["id"] == "baseball-uniform")
+        self.assertEqual(item["price"], 480)
+        self.assertTrue(item["owned"])
+        self.assertEqual(data["wallet"]["balance"], 180)
+        self.assertEqual(WalletRepository(self.store).balance(self.who)["total_spent"], 480)
+        self.assertEqual(data["equipped"], "school-uniform")
+        # Retry is still successful even though the remaining balance is below the price.
+        self.assertEqual(self.repo.purchase(self.who, "baseball-uniform")["wallet"]["balance"], 180)
+        reopened = WardrobeRepository(LearningStore(self.store.path))
+        self.assertEqual(reopened.equip(self.who, "baseball-uniform")["equipped"], "baseball-uniform")
+        with self.assertRaises(HTTPException) as caught:
+            reopened.purchase(self.who, "blue-gingham")
+        self.assertEqual(caught.exception.status_code, 409)
+        self.assertEqual(reopened.snapshot(self.who)["wallet"]["balance"], 180)
+        self.assertEqual(reopened.snapshot(self.who)["equipped"], "baseball-uniform")
+        other = reopened.snapshot("user:another-baseball-owner")
+        self.assertFalse(next(i for i in other["catalog"] if i["id"] == "baseball-uniform")["owned"])

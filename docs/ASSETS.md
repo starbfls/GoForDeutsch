@@ -15,31 +15,24 @@
 
 地图按钮继续使用现有 Lucide 图标系统。按钮位置、镜头焦点和窄屏位置在 frontend/src/features/adventure/map/locations.js；不绘制连接线。第一次点击地点进入场景，第二次明确开始练习。登录和注册背景同步使用当前全景。
 
-## Mia：一套服装、一张图集
+## Mia：共用教学场景与服装图集
 
-默认服装角色图片：
+默认校服已替换为用户确认的修正版，其余四套服装按同一模板重绘。正式图片位于 frontend/public/assets/characters/mia/，每套一张1182×1330 RGBA透明PNG，4列×3行；含11个表情动作和默认微笑的闭眼帧。
 
-`frontend/public/assets/characters/mia/school-uniform.png`
-
-1182 × 1330，真实 RGBA 透明 PNG，4 列 × 3 行。包含 11 种表情和默认表情的闭眼帧。角色保持棕色短发、侧马尾、粉色蝴蝶结、白色校服、粉色领带与蓝色裙子的原有设计。
-
-| 行 | 第 1 列 | 第 2 列 | 第 3 列 | 第 4 列 |
+| 行 | 第1列 | 第2列 | 第3列 | 第4列 |
 | --- | --- | --- | --- | --- |
-| 1 | smile 默认微笑 | blink 闭眼帧 | thinking 思考 | talking 说话 |
-| 2 | happy 开心微笑 | encourage 鼓励 | celebrate 庆祝 | wink 眨眼招手 |
-| 3 | surprised 惊讶 | proud 欣慰 | ponder 好奇思考 | focus 友好专注 |
+| 1 | smile 默认微笑 | blink 闭眼帧 | thinking 托腮思考 | talking 摊手讲解 |
+| 2 | happy 开心 | encourage 点赞 | celebrate 双拳庆祝 | wink 眨眼招手 |
+| 3 | surprised 惊讶 | proud 鼓掌 | ponder 举指提示 | focus 手放胸前安抚 |
 
-focus 已替换原来半闭眼、托脸的状态，改为睁眼、眉毛舒展、轻微微笑、手放在下巴附近的专注表情。教学用途和后端表情名称保持一致。
+保留后端已有表情名称与服装ID。新版以清楚分离的高侧马尾、利落短发和较明亮的浅桃肤色统一人物；各套保留原服装细节：粉/蓝格纹的水手领、领结和白腰带，连帽常服的波点发结、蓝发夹、胸章和红格内搭，开衫的心形发饰、黄色滚边袖条与格纹裙。
 
-- frontend/src/components/miaAppearance.js：图片路径、图集行列、每个表情的格子与中文名称、显示缩放和闭眼帧对齐补偿。
-- frontend/src/components/Mia.jsx：组合当前表情与眨眼，不再维护多套旧图集映射。
-- frontend/src/components/useMiaBlink.js：随机眨眼间隔、后台暂停和减少动态偏好。
+- frontend/src/components/miaAppearance.js：共用格子、每套图集和独立测量的眨眼水平补偿。统一zoom=1；资源URL带版本参数，避免继续使用浏览器缓存的旧图。
+- frontend/src/components/Mia.jsx：读取当前账号服装，并在微笑时切换闭眼帧。
+- frontend/src/components/useMiaBlink.js：保留随机眨眼、后台暂停及减少动态偏好。
+- 场景等待时使用thinking，讲解使用talking；地图推荐使用ponder；词卡回忆时thinking、展开解释时talking。
 
-图集留有透明间隔，避免裁切时带出相邻角色的头发或手指；闭眼帧通过显示坐标补偿对齐默认表情，按比例适配不同人物尺寸。浅色、蓝色底的十二格预览和真实场景已检查。
-
-整合及两次修订使用内置图片工具完成；原始提示词、眨眼修订与最终间距修订见 [asset-prompts-mia-unified.json](asset-prompts-mia-unified.json)。预览：artifacts/mia-expressions-review.png。
-
-每套服装沿用同样的表情名称与格子顺序。商店与背包现已接入，仍由 Mia 一人陪伴学习。
+逐格检查使用 docs/qa-mia-outfits.mjs，预览为 artifacts/mia-{服装ID}-expressions.png。原图集与整合过程的历史提示词保留在既有asset-prompts文件；本次完整模板、四套重绘提示词及最终对齐参数见 [asset-prompts-mia-actions-v3.json](asset-prompts-mia-actions-v3.json)。下方各服装条目记载初次制作过程，当前动作以本节为准。
 
 ## 已清理的旧素材
 
@@ -92,3 +85,12 @@ miaAppearance.js 的 OUTFIT_APPEARANCES 分别指定图集、显示比例和闭�
 直接使用 frontend/src/assets/logo.png 原图。ProjectLogo.jsx / projectLogo.css 组合共享的页面标识；侧栏、登录、注册和注册成功页使用同一图片。frontend/index.html 的 PNG favicon 引用同一源文件，Vite生产构建输出到 /assets/logo-内容哈希.png，现有FastAPI静态目录即可提供。不重新生成或改绘原logo，不额外复制一份到public。
 
 浏览器验证生产 favicon 的 PNG 类型、SHA-256 与原logo一致，以及页面图标和favicon实际URL相同。截图：artifacts/project-logo-map.png、project-logo-login.png、project-logo-register-mobile.png、project-logo-welcome.png。
+
+
+## 棒球训练服 · baseball-uniform
+
+售价480金币，沿用服装店通关后开启商店、购买后进背包的规则。使用已确认的原创棒球服及独立12帧预览，不再重绘。正式图集：frontend/public/assets/characters/mia/baseball-uniform.png，1182×1330 RGBA透明PNG，4列×3行。
+
+表情名称与教学场景保持兼容，但使用独立动作：smile准备投球、blink同姿势眨眼、thinking看球思考、talking握球讲解、happy练习后的笑、encourage碰拳鼓励、celebrate接球庆祝、wink帽沿致意、surprised意外接球、proud拍手套认可、ponder悄声提示、focus递球安抚。miaAppearance.js支持每套服装覆盖动作描述，Mia.jsx据此生成无障碍标签。显示zoom=1.1，闭眼水平补偿3.046%。
+
+无需数据库迁移，库存与穿着仍按原账号保存，服务器负责480定价与原子扣款。完整生成过程及接入参数：asset-prompts-baseball-uniform.json；逐格预览：artifacts/mia-baseball-uniform-expressions.png。

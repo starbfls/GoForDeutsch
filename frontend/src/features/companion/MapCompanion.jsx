@@ -25,9 +25,9 @@ export default function MapCompanion({ game }) {
         <Mia
           expression={
             topic === "study"
-              ? "ponder"
+              ? "talking"
               : topic === "next"
-                ? "encourage"
+                ? "ponder"
                 : "smile"
           }
         />

@@ -27,7 +27,7 @@ export default function SceneStage({ game, children }) {
           onClick={() => setTalk(!talk)}
         >
           <Mia
-            expression={busy ? "ponder" : talk && !run ? "ponder" : expression}
+            expression={busy ? "thinking" : talk && !run ? "talking" : expression}
           />
         </button>
       </div>

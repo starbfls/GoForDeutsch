@@ -1,0 +1,85 @@
+{
+  "tool": "Built-in image_gen",
+  "date": "2026-12-01",
+  "status": "integrated",
+  "reference": "artifacts/mia-baseball-concept/mia-baseball-concept.png",
+  "layout": {
+    "columns": 4,
+    "rows": 3
+  },
+  "order": [
+    [
+      "smile",
+      "准备投球"
+    ],
+    [
+      "blink",
+      "自然眨眼"
+    ],
+    [
+      "thinking",
+      "看球思考"
+    ],
+    [
+      "talking",
+      "握球讲解"
+    ],
+    [
+      "happy",
+      "练习后的笑"
+    ],
+    [
+      "encourage",
+      "碰拳鼓励"
+    ],
+    [
+      "celebrate",
+      "接球庆祝"
+    ],
+    [
+      "wink",
+      "帽沿致意"
+    ],
+    [
+      "surprised",
+      "意外接球"
+    ],
+    [
+      "proud",
+      "拍手套认可"
+    ],
+    [
+      "ponder",
+      "悄声提示"
+    ],
+    [
+      "focus",
+      "递球安抚"
+    ]
+  ],
+  "pricing_note": "Server-owned shop price: 480 coins; existing clothing-mission unlock rule applies.",
+  "prompt": "Create one transparent twelve-pose sprite atlas of Mia in her ORIGINAL BASEBALL OUTFIT. This is a preview, with entirely new baseball-specific poses that retain the twelve teaching roles. The supplied costume model sheet is the authoritative reference for her face, hair and every clothing detail.\nKeep chestnut short straight bob with outward flicks, distinct high side ponytail on IMAGE RIGHT, pink bow, amber eyes, light peach skin and clean Japanese anime cel style. Navy cap with pink brim underside and baseball emblem, off-white button jersey with navy raglan sleeves and TWO pink cuff stripes, pink neck/placket piping, little baseball emblem on image-right chest, navy belt and pants upper hips. No school tie/skirt. Brown glove always on her anatomical LEFT hand (viewer right when frontal), right hand always bare. At most ONE baseball per cell; it can be put away in empty-hand poses. Glove anatomy and ball seams credible.\nEXACT 4 equal columns x 3 equal rows, overall 8:9 canvas, each cell2:3, all waist-up to upper hips. Head size and waist baseline consistent; natural turns and tilts. Full hat, ponytail, hands and props must fit within each cell with clear transparent margins, no crossing neighbors. No accessory-only cells.\nRow1:\n1 SMILE/default: calm pitcher's ready stance, soft closed-mouth smile, both hands together at lower chest: bare right hand resting over a ball nestled in left glove, elbows tucked.\n2 BLINK: exact same character/hair/cap/body/arms/glove/ball as1 in identical local position; ONLY eyelids closed for natural blink.\n3 THINKING: bare right hand holds a ball near her right temple, studying the seams with upward side glance, thoughtful lips; left gloved forearm supports right elbow. No chin touch.\n4 TALKING/explaining: present a ball toward viewer at chest level, natural two-finger grip across seams with thumb beneath, engaged speaking smile; left glove by hip. Clear demonstration, not a peace sign.\nRow2:\n5 HAPPY: laugh with eyes closed, lean forward slightly, bare right hand lightly covers just the lower edge of laughing mouth, left glove tucked against side ribs, ball put away.\n6 ENCOURAGE: friendly bare right fist offered forward for fist-bump, kind confident grin, left glove low. Ball put away. NOT thumbs-up, not a combat punch.\n7 CELEBRATE: raise LEFT gloved hand beside and a little above cap, with a ball securely caught inside, joyful open smile, torso twists slightly, bare right forearm bent across waist. ONE arm raised, not two fists. No crop.\n8 WINK/greeting: playful wink while right thumb/index lightly pinch cap brim in a cap-tip salute, left glove by hip, ball put away. Not waving.\nRow3:\n9 SURPRISED: surprised catch, shoulders recoil a little, left glove at upper chest containing a ball, bare right hand open just beside glove, wide eyes and O mouth, face fully visible. No hand-to-cheek.\n10 PROUD/acknowledge success: warm satisfied small smile, bare right palm pats OUTSIDE of raised left glove at chest like baseball applause. Ball put away. Not praying or two bare hands clapping.\n11 PONDER/hint: teammate's secret tip, lean toward viewer, right hand cupped BESIDE mouth to whisper, alert friendly eyes, left glove by hip, ball put away. No pointing finger or chin touch.\n12 FOCUS/reassure: patient gentle smile, sympathetic head tilt, offer ONE baseball to viewer on OPEN bare right palm at lower chest, left glove relaxed downward. Inviting another try, not sad, angry or disappointed; no hand on chest. Clearly different from4's raised-finger grip.\nAll twelve facial expressions and action silhouettes clearly readable, polished consistent anime lineart/cel shading, friendly mid-teen study companion, not chibi. Uniform piping, cap, bow and skin remain identical across frames. Genuine RGBA alpha0 backdrop, white fabric opaque. No backdrop, checkerboard, labels, numbers, borders, effects, text or watermark. One complete finished12-cell PNG only.",
+  "image": "mia-baseball-expressions-v1.png",
+  "dimensions": [
+    1086,
+    1448
+  ],
+  "proposed_price": 480,
+  "existing_outfit_price": 240,
+  "spacing_revision_prompt": "Edit this EXISTING12-pose BASEBALL Mia transparent sprite atlas for LAYOUT ISOLATION ONLY. Preserve every face, baseball outfit, hair, cap, skin color, expression, glove/ball and distinctive action exactly as currently drawn. Do not redesign any pose.\nCritical defects: thinking glove in ROW1 COL3 protrudes into COL2, leaving floating leather fragment in blink; cap-tip arm in ROW2 COL4 protrudes into COL3, leaving floating forearm. Some other elbows touch cell boundaries. Fix ALL neighbor fragments and clipping.\nRecompose as EXACT FOUR equal columns by THREE equal rows, overall canvas aspect8:9 (wider than current3:4), each cell2:3. Repack ALL twelve figures uniformly about20% SMALLER inside their cells; retain same head scale across all12 and aligned waist baselines. Leave MINIMUM12% completely empty alpha0 space along BOTH left/right edges of EVERY cell,6% at top/bottom. All hats, ponytails, fingertips, gloves, balls, elbows and hips entirely INSIDE their own tile; no fragment of any neighbor visible. Reposition slightly inward if needed, especially row1col3 left elbow/glove and row2col4 raised arm. No cropping off appendages to fake clean layout.\nPreserve exact ordering: row1 ready smile with hands over ball in glove / IDENTICAL same-pose blink only eyelids closed / studying ball near temple / demonstrating ball grip forward; row2 laughing hand near mouth / offered bare-fist bump / raised glove catch celebration / wink with cap-tip salute; row3 surprised catch / bare palm patting glove / whispering teammate hint / open-palm offering baseball reassurance. Each pose remains visually different from other outfits. Neutral/blink identical in body/hair/cap/glove coordinates.\nKeep real transparent RGBA alpha0 background and all white cloth/ball opaque, no text, labels, borders, shadows, background, checkerboard or new objects. One finished clean well-spaced12-cell atlas.",
+  "selected_image": "mia-baseball-expressions-v2.png",
+  "selected_dimensions": [
+    1182,
+    1330
+  ],
+  "outfit_id": "baseball-uniform",
+  "price": 480,
+  "output": "frontend/public/assets/characters/mia/baseball-uniform.png",
+  "runtime_alignment": {
+    "zoom": 1.1,
+    "blink_offset_percent": [
+      3.046,
+      0
+    ]
+  }
+}

@@ -26,12 +26,10 @@ export default function FlashcardsView({ game }) {
     );
   const expression = deck.current
     ? deck.revealed
-      ? "proud"
-      : "ponder"
+      ? "talking"
+      : "thinking"
     : active
-      ? active.id.length % 2
-        ? "ponder"
-        : "focus"
+      ? "talking"
       : "smile";
   return (
     <div className="flashcards-layout">

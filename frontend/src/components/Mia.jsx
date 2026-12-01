@@ -19,7 +19,7 @@ export default function Mia({ expression = "smile", className = "", outfit }) {
     <div
       className={`mia-portrait ${className}`}
       role="img"
-      aria-label={MIA_EXPRESSIONS[name].label}
+      aria-label={appearance.labels?.[name] || MIA_EXPRESSIONS[name].label}
       data-expression={name}
       data-blink={blink ? "closed" : "open"}
       data-outfit={appearance.id}
