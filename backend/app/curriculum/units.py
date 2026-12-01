@@ -1,7 +1,7 @@
-"""Metadata for two units, each with reading, vocabulary and writing scenes."""
+"""Metadata for three units, each with reading, vocabulary and writing scenes."""
 UNITS=[
-{"id":"kennenlernen","number":1,"title":"Kennenlernen","available":True,"theme":"green","map_image":"/assets/town-panorama.png","scenes":["bakery","park","school"]},
-{"id":"einkaufen","number":2,"title":"Einkaufen","available":True,"theme":"blue","map_image":"/assets/mall-unit2.png","scenes":["clothing","electronics","restaurant"]}]
+{"id":"kennenlernen","number":1,"title":"Kennenlernen","available":True,"theme":"green","map_label":"小镇学习地图","map_image":"/assets/town-panorama.png","scenes":["bakery","park","school"]},
+{"id":"einkaufen","number":2,"title":"Einkaufen","available":True,"theme":"blue","map_label":"商场学习地图","map_image":"/assets/mall-unit2.png","scenes":["clothing","electronics","restaurant"]}]
 CHAPTERS=[
 {"id":"bakery","unit_id":"kennenlernen","number":1,"title":"面包店","de":"Bäckerei","location":"面包店","description":"阅读 · 回答店员","mode":"reading","mode_label":"阅读","image":"/assets/bakery-unit1.png","expression":"smile","map":{"x":0.33,"y":0.62}},
 {"id":"park","unit_id":"kennenlernen","number":2,"title":"公园","de":"Park","location":"公园","description":"单词 · 线索猜词","mode":"vocabulary","mode_label":"猜词","image":"/assets/park-unit1.png","expression":"surprised","map":{"x":0.65,"y":0.73}},
@@ -20,3 +20,7 @@ CHAPTERS += [
 {"id": "electronics", "unit_id": "einkaufen", "number": 2, "title": "电器店", "location": "电器店", "de": "Elektronik", "description": "单词 · 电子产品", "mode": "vocabulary", "mode_label": "猜词", "image": "/assets/electronics-unit2.png", "expression": "smile", "map": {"x": 0.73, "y": 0.68}},
 {"id": "restaurant", "unit_id": "einkaufen", "number": 3, "title": "餐厅", "location": "餐厅", "de": "Restaurant", "description": "写作 · 餐厅表达", "mode": "writing", "mode_label": "写作", "image": "/assets/restaurant-unit2.png", "expression": "smile", "map": {"x": 0.62, "y": 0.32}},
 ]
+
+from .freizeit_metadata import UNIT as FREIZEIT, CHAPTERS as FREIZEIT_CHAPTERS
+UNITS.append(FREIZEIT)
+CHAPTERS.extend(FREIZEIT_CHAPTERS)

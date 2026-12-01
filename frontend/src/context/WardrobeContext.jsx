@@ -37,17 +37,20 @@ export function WardrobeProvider({ children }) {
     };
   }, [refresh]);
   const mutate = async (action, id) => {
-    if (lock.current || loading) return false;
+    if (lock.current || loading) return { ok: false };
     lock.current = true;
     setBusy(true);
     const request = ++version.current;
     try {
       const { data } = await wardrobeApi[action](id);
       if (request === version.current) setSaved({ owner, inventory: data, error: "" });
-      return request === version.current;
+      return { ok: request === version.current };
     } catch (err) {
-      if (request === version.current) setSaved({ owner, inventory, error: friendlyError(err) });
-      return false;
+      if (request !== version.current) return { ok: false };
+      const insufficient = action === "purchase" && err.response?.status === 409
+        && err.response?.data?.detail === "金币余额不足。";
+      setSaved({ owner, inventory, error: insufficient ? "" : friendlyError(err) });
+      return { ok: false, code: insufficient ? "insufficient_coins" : "request_failed" };
     } finally {
       lock.current = false;
       setBusy(false);

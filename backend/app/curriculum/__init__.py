@@ -6,6 +6,10 @@ from .park import MISSIONS as PARK
 from .clothing import MISSIONS as CLOTHING
 from .electronics import MISSIONS as ELECTRONICS
 from .restaurant import MISSIONS as RESTAURANT
+from .baseball import MISSIONS as BASEBALL
+from .sports import MISSIONS as SPORTS
+from .tabletennis import MISSIONS as TABLETENNIS
+from .freizeit_words import VOCABULARY as FREIZEIT_WORDS
 from .shopping_words import VOCABULARY as SHOPPING_WORDS
 from .vocabulary import VOCABULARY as WORDS
 from .answers import check_answer, normalize, assess_answer
@@ -14,9 +18,10 @@ from .mnemonics import MEMORY
 
 VOCABULARY = [{**word,"unit_id":"kennenlernen","mnemonic":MEMORY[word["id"]][0],"example_zh":MEMORY[word["id"]][1]} for word in WORDS]
 VOCABULARY += [{**word,"unit_id":"einkaufen"} for word in SHOPPING_WORDS]
+VOCABULARY += [{**word,"unit_id":"freizeit"} for word in FREIZEIT_WORDS]
 CURRENT_VERSION = 2
 MISSIONS=[]
-for chapter, lessons in zip(CHAPTERS, [BAKERY,PARK,SCHOOL,CLOTHING,ELECTRONICS,RESTAURANT]):
+for chapter, lessons in zip(CHAPTERS, [BAKERY,PARK,SCHOOL,CLOTHING,ELECTRONICS,RESTAURANT,BASEBALL,SPORTS,TABLETENNIS]):
     for lesson in lessons:
         for step in lesson["steps"]:
             enrich(lesson["id"], step)

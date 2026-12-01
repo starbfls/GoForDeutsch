@@ -6,11 +6,12 @@ import {
   Croissant,
   TreeDeciduous,
   GraduationCap,
-  Shirt, Headphones, UtensilsCrossed,
+  Shirt, Headphones, UtensilsCrossed, CircleDot, Goal, Table2,
 } from "lucide-react";
 import { WORLD, mapCamera, mapPoint } from "./camera";
 import { MAP_LOCATIONS } from "./locations";
 const PLACE_ICONS = {
+  baseball: CircleDot, football: Goal, tabletennis: Table2,
   clothing: Shirt, electronics: Headphones, restaurant: UtensilsCrossed,
   bakery: Croissant,
   park: TreeDeciduous,
@@ -38,7 +39,7 @@ export default function TownMap({ unit, scenes, travel, onSelect, available, bus
     <section
       ref={viewport}
       className={`town-stage ${travel ? "is-entering" : ""}`}
-      aria-label={unit?.id === "einkaufen" ? "商场学习地图" : "小镇学习地图"}
+      aria-label={unit?.map_label || `${unit?.title || ""}学习地图`}
       aria-busy={busy}
       data-focused={travel?.id || "overview"}
     >

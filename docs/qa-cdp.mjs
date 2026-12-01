@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { writeFile, mkdir } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const directory = resolve("artifacts");
+const directory = resolve(process.env.GFD_QA_ARTIFACT_DIR || "artifacts/qa/latest");
 await mkdir(directory, { recursive: true });
 const base = process.env.GFD_QA_URL || "http://127.0.0.1:8000";
 const cdp = process.env.GFD_CDP_URL || "http://127.0.0.1:9223";

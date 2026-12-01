@@ -137,7 +137,7 @@ class ShoppingTests(unittest.TestCase):
         last=records["items"][0]
         self.assertEqual(last["unit_id"],"einkaufen")
         self.assertEqual(last["chapter_id"],"restaurant")
-        self.assertEqual(last["answer"],MISSIONS[-1]["steps"][-1]["example"])
+        self.assertEqual(last["answer"],MISSIONS[17]["steps"][-1]["example"])
         self.assertEqual(self.repo.snapshot(self.who)["wallet"]["balance"],1020)
 
     def test_clothing_prices_accept_short_numbers_without_accepting_wrong_amounts(self):

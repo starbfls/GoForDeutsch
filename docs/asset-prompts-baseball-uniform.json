@@ -2,7 +2,7 @@
   "tool": "Built-in image_gen",
   "date": "2026-12-01",
   "status": "integrated",
-  "reference": "artifacts/mia-baseball-concept/mia-baseball-concept.png",
+  "reference": "artifacts/designs/mia-baseball/mia-baseball-concept.png",
   "layout": {
     "columns": 4,
     "rows": 3

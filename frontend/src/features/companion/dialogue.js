@@ -1,4 +1,6 @@
+import { FREIZEIT_GUIDES } from "./freizeitDialogue";
 export const SCENE_GUIDES = {
+  ...FREIZEIT_GUIDES,
   clothing: {
     welcome: "Willkommen! 来到服装店了。先读商品与对话，帮我找尺码和价格。完成这里的三个练习，还能获得新服装。",
     observe: "Welche Größe? 留意颜色、尺码和价格。先找原文的证据，再回答店员。",
@@ -48,13 +50,14 @@ export function nextDestination(game) {
 export function mapGreeting(game) {
   const count = game.unitCompleted;
   if (count) return "Willkommen zurück! 这个单元已完成 " + count + "/9 个练习。今天先复习，还是去下一个地点？我陪你一起选。";
+  if (game.activeUnit?.id === "freizeit") return "Hallo! 欢迎来到第三单元 Freizeit。棒球是我的爱好！我们先读训练消息，再去足球场猜词，最后在乒乓球区约好周末活动。";
   return game.activeUnit?.id === "einkaufen"
     ? "Hallo! 欢迎来到第二单元 Einkaufen。我们一起逛商场：服装店读信息，电器店猜单词，最后去餐厅写一段话。先去哪儿看看？"
     : "Guten Tag! 欢迎来到第一单元 Kennenlernen。我是 Mia。我们先看看小镇，选好地点后再一起练德语。";
 }
 export function mapRecommendation(game) {
   if (game.progress.completed.length === game.data?.missions.length)
-    return "Gut gemacht! 两个单元都完成了。接下来可以复习单词，或者回到某个场景再独立试一次。";
+    return "Gut gemacht! 所有单元都完成了。接下来可以复习单词，或者回到某个场景再独立试一次。";
   const destination = nextDestination(game);
   return "下一站可以去" + (destination?.location || "面包店") + "。先看场景，准备好再开始练习。Los geht’s!";
 }

@@ -38,3 +38,7 @@ GUESS_CARDS.update({
  ("electronics-desk","keyboard"):"tech-keyboard",("electronics-desk","mouse"):"tech-mouse",("electronics-desk","screen"):"tech-screen",
  ("electronics-accessories","camera"):"tech-camera",("electronics-accessories","cable"):"tech-cable",("electronics-accessories","speaker"):"tech-speaker"
 })
+
+from .freizeit_cards import MISSION_CARDS as FREIZEIT_CARDS, GUESS_CARDS as FREIZEIT_GUESSES
+MISSION_CARDS.update(FREIZEIT_CARDS)
+GUESS_CARDS.update(FREIZEIT_GUESSES)

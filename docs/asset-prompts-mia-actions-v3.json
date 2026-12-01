@@ -1,7 +1,7 @@
 {
   "tool": "Built-in image_gen",
   "date": "2026-12-01",
-  "template": "artifacts/mia-expression-preview-v3/mia-default-actions-v3.png",
+  "template": "frontend/public/assets/characters/mia/school-uniform.png",
   "default_prompt": {
     "tool": "Built-in image_gen",
     "date": "2026-12-01",
@@ -81,5 +81,6 @@
         0
       ]
     }
-  }
+  },
+  "retired_drafts": "Earlier preview inputs were retired during artifacts cleanup; current template and outputs remain in frontend/public/assets/characters/mia/."
 }

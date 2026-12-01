@@ -100,3 +100,10 @@ backend/.env 配置 AI_PROVIDER=deepseek、DEEPSEEK_API_KEY、DEEPSEEK_MODEL 与
 阅读、短句和段落写作共用“本地正确证据优先，未覆盖表达交给语义评估”的流程。answer_variants.py 组织已审定整句族；assessment_prompts.py 区分阅读信息与写作核心语言标准；ai/writing.py 校验逐项证据、ID、严格布尔与明确长度要求。正误与反馈来自同一次评估，成功文案由服务器按验证后的结果生成。
 
 ai/local_assessment.py 区分不正确与尚未确认；learning.py 保存未确认原文但不扣独立资格、不推进或发奖。WritingFeedback 隐藏未确认的缺项清单，ExercisePanel 显示保留答案的状态。提示与提问的 correct_by_rules 为 null，不预先假定学生答错。详细设计、参考项目的取舍和测试见 ASSESSMENT.md。
+
+
+## 第三单元：Freizeit
+
+curriculum/freizeit_metadata.py、baseball.py、sports.py、tabletennis.py分别管理新单元元数据和三种题型；freizeit_words.py及freizeit_cards.py管理词卡。__init__.py只注册课程模块，CURRENT_VERSION保持2。prerequisites.py按单元序号检查所有前置单元，不再仅特殊处理第二单元；已完成和已开始任务仍兼容。
+
+地图与场景继续复用已有镜头、任务面板和保存接口；暖橙主题放在theme.css，地图位置在locations.js，本单元Mia话语独立在freizeitDialogue.js。服装、钱包、学习事件和卡库继续走原账户数据库，无需新增配置或迁移。验证截图默认集中到artifacts/qa/latest，可用GFD_QA_ARTIFACT_DIR按单元指定目录。

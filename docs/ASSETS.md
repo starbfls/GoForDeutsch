@@ -32,7 +32,7 @@
 - frontend/src/components/useMiaBlink.js：保留随机眨眼、后台暂停及减少动态偏好。
 - 场景等待时使用thinking，讲解使用talking；地图推荐使用ponder；词卡回忆时thinking、展开解释时talking。
 
-逐格检查使用 docs/qa-mia-outfits.mjs，预览为 artifacts/mia-{服装ID}-expressions.png。原图集与整合过程的历史提示词保留在既有asset-prompts文件；本次完整模板、四套重绘提示词及最终对齐参数见 [asset-prompts-mia-actions-v3.json](asset-prompts-mia-actions-v3.json)。下方各服装条目记载初次制作过程，当前动作以本节为准。
+逐格检查使用 docs/qa-mia-outfits.mjs，预览为 artifacts/reviews/characters/mia-{服装ID}-expressions.png。原图集与整合过程的历史提示词保留在既有asset-prompts文件；本次完整模板、四套重绘提示词及最终对齐参数见 [asset-prompts-mia-actions-v3.json](asset-prompts-mia-actions-v3.json)。下方各服装条目记载初次制作过程，当前动作以本节为准。
 
 ## 已清理的旧素材
 
@@ -60,7 +60,7 @@
 
 miaAppearance.js 的 OUTFIT_APPEARANCES 分别指定图集、显示比例和闭眼对齐参数；MIA_EXPRESSIONS 的名称与顺序共用。地图、场景和词卡中的 Mia 读取账号当前穿着；背包预览通过 outfit 属性指定服装并使用 smile。
 
-完整初始及修订提示词：[asset-prompts-unit2.json](asset-prompts-unit2.json)。浏览器表情预览：artifacts/mia-pink-gingham-expressions.png、artifacts/mia-blue-gingham-expressions.png。
+完整初始及修订提示词：[asset-prompts-unit2.json](asset-prompts-unit2.json)。浏览器表情预览：artifacts/reviews/characters/mia-pink-gingham-expressions.png、artifacts/reviews/characters/mia-blue-gingham-expressions.png。
 
 
 ## 连帽常服 · casual-hoodie
@@ -69,7 +69,7 @@ miaAppearance.js 的 OUTFIT_APPEARANCES 分别指定图集、显示比例和闭�
 
 成品：frontend/public/assets/characters/mia/casual-hoodie.png，1182×1330，RGBA透明，4列×3行。保留白色短袖连帽外套、深蓝条纹、红色格纹内搭、波点发结、蓝色发夹及蓝裙上缘，包含相同11种表情与闭眼帧。默认预览为smile，表情与随机眨眼使用现有组件。
 
-完整提示词：[asset-prompts-casual-hoodie.json](asset-prompts-casual-hoodie.json)。浏览器逐格预览：artifacts/mia-casual-hoodie-expressions.png；商店与背包：artifacts/hoodie-shop.png、hoodie-backpack.png。生成原件已移入D盘，用户Downloads中的参考图未修改。
+完整提示词：[asset-prompts-casual-hoodie.json](asset-prompts-casual-hoodie.json)。浏览器逐格预览：artifacts/reviews/characters/mia-casual-hoodie-expressions.png；商店与背包：artifacts/README.md、hoodie-backpack.png。生成原件已移入D盘，用户Downloads中的参考图未修改。
 
 
 ## 粉色开衫 · pink-cardigan
@@ -78,13 +78,13 @@ miaAppearance.js 的 OUTFIT_APPEARANCES 分别指定图集、显示比例和闭�
 
 文件：frontend/public/assets/characters/mia/pink-cardigan.png，1182×1330，RGBA透明，4列×3行，相同11种表情和闭眼帧。商店价格240金币，购买后在背包选择，默认预览smile，保留随机眨眼与账号穿着保存。
 
-完整提示词：asset-prompts-pink-cardigan.json。浏览器逐格预览：artifacts/mia-pink-cardigan-expressions.png。用户原始JPG未修改，工具C盘生成原件已移至D盘。
+完整提示词：asset-prompts-pink-cardigan.json。浏览器逐格预览：artifacts/reviews/characters/mia-pink-cardigan-expressions.png。用户原始JPG未修改，工具C盘生成原件已移至D盘。
 
 ## 项目标识与 favicon
 
 直接使用 frontend/src/assets/logo.png 原图。ProjectLogo.jsx / projectLogo.css 组合共享的页面标识；侧栏、登录、注册和注册成功页使用同一图片。frontend/index.html 的 PNG favicon 引用同一源文件，Vite生产构建输出到 /assets/logo-内容哈希.png，现有FastAPI静态目录即可提供。不重新生成或改绘原logo，不额外复制一份到public。
 
-浏览器验证生产 favicon 的 PNG 类型、SHA-256 与原logo一致，以及页面图标和favicon实际URL相同。截图：artifacts/project-logo-map.png、project-logo-login.png、project-logo-register-mobile.png、project-logo-welcome.png。
+浏览器验证生产 favicon 的 PNG 类型、SHA-256 与原logo一致，以及页面图标和favicon实际URL相同。截图：artifacts/README.md、project-logo-login.png、project-logo-register-mobile.png、project-logo-welcome.png。
 
 
 ## 棒球训练服 · baseball-uniform
@@ -93,4 +93,20 @@ miaAppearance.js 的 OUTFIT_APPEARANCES 分别指定图集、显示比例和闭�
 
 表情名称与教学场景保持兼容，但使用独立动作：smile准备投球、blink同姿势眨眼、thinking看球思考、talking握球讲解、happy练习后的笑、encourage碰拳鼓励、celebrate接球庆祝、wink帽沿致意、surprised意外接球、proud拍手套认可、ponder悄声提示、focus递球安抚。miaAppearance.js支持每套服装覆盖动作描述，Mia.jsx据此生成无障碍标签。显示zoom=1.1，闭眼水平补偿3.046%。
 
-无需数据库迁移，库存与穿着仍按原账号保存，服务器负责480定价与原子扣款。完整生成过程及接入参数：asset-prompts-baseball-uniform.json；逐格预览：artifacts/mia-baseball-uniform-expressions.png。
+无需数据库迁移，库存与穿着仍按原账号保存，服务器负责480定价与原子扣款。完整生成过程及接入参数：asset-prompts-baseball-uniform.json；逐格预览：artifacts/reviews/characters/mia-baseball-uniform-expressions.png。
+
+
+## Freizeit：运动公园
+
+参考用户提供的运动公园图片，由内置image_gen生成相互对应的全景和三个近景，采用明亮、清楚的手绘动画插图风格。全景保留棒球场、足球场与红色跑道、乒乓球台、林荫道上的跑步者和骑行者；近景沿用同一树木、看台、小镇与山丘。
+
+| 文件（frontend/public/assets/下） | 尺寸 | 内容 |
+| --- | --- | --- |
+| sportpark-unit3.png | 2172×724 | 第三单元运动公园全景 |
+| baseball-unit3.png | 1536×1024 | 棒球场入口、训练器材与看台 |
+| football-unit3.png | 1536×1024 | 足球场、跑道和骑行道 |
+| tabletennis-unit3.png | 1536×1024 | 林荫下的乒乓球台与集合区域 |
+
+暖橙色主题与答对后的绿色继续按钮分开。按钮使用现有Lucide图标，不绘制文字到插画里。窄屏坐标单独适配，保留地图放大与二次明确开始练习。
+
+完整提示词：[asset-prompts-unit3.json](asset-prompts-unit3.json)。当前页面截图：artifacts/qa/unit3/；素材与历史预览的整理索引：artifacts/README.md。

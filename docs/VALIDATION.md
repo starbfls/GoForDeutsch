@@ -56,7 +56,7 @@
 - 前端构建和 ESLint 通过，后端 28 项测试通过。
 - 本轮使用 8031 端口和独立测试数据；测试结束关闭专用浏览器和服务，删除临时数据与缓存，不操作原有学习记录。未调用付费模型，无需新增配置。
 
-最终截图：artifacts/ui-map-overview.png、ui-bakery-task.png、ui-scene-locked.png、ui-map-mobile.png、ui-scene-mobile.png。
+最终截图：artifacts/reviews/unit1/map.png、ui-bakery-task.png、ui-scene-locked.png、ui-map-mobile.png、ui-scene-mobile.png。
 
 
 ## 扩展全景、两次点击与 Mia 伙伴交互
@@ -147,7 +147,7 @@
 - 前端生产构建与 ESLint 通过，无浏览器运行异常。独立 HTTP 学习记录检查通过：账号隔离、原文答案/问题、状态与位置、分页、重复奖励防护、拒绝直接改余额、主动收录及重新登录/服务重启恢复。
 - 使用 D 盘独立 .qa-data-unit2-* 数据、8038 服务和 9234 浏览器端口；未操作真实账户或余额，AI_ENABLED=false，无付费模型调用。本轮选中图片已移至 D 盘，C 盘生成原件已移走；验证后停止专用进程并清理测试数据库和浏览器配置目录。用户 Downloads 参考图片未修改。
 
-截图：artifacts/unit2-map-1440.png、unit2-map-1920.png、unit2-map-2560.png、unit2-map-390.png、unit2-map-320.png、unit2-clothing-preview.png、unit2-electronics-preview.png、unit2-restaurant-preview.png、unit2-outfit-reward.png、unit2-backpack-pink.png、unit2-shop-purchased.png、unit2-flashcards.png、mia-pink-gingham-expressions.png、mia-blue-gingham-expressions.png。完整素材提示词见 asset-prompts-unit2.json。
+截图：artifacts/reviews/unit2/map.png、unit2-map-1920.png、unit2-map-2560.png、unit2-map-390.png、unit2-map-320.png、unit2-clothing-preview.png、unit2-electronics-preview.png、unit2-restaurant-preview.png、unit2-outfit-reward.png、unit2-backpack-pink.png、unit2-shop-purchased.png、unit2-flashcards.png、mia-pink-gingham-expressions.png、mia-blue-gingham-expressions.png。完整素材提示词见 asset-prompts-unit2.json。
 
 复现第二单元浏览器检查：先指定 D 盘 backend/.qa-data-* 的 DATA_DIR、AI_ENABLED=false，启动独立后端及 Chrome 调试端口，设置 GFD_QA_URL / GFD_CDP_URL 后运行 node docs/qa-unit2.mjs。脚本只向隔离库写第一单元完成记录作为前置，随后在界面实际完成第二单元全部步骤。seed-unit2-qa.py 拒绝真实数据目录。
 
@@ -157,12 +157,12 @@
 - 增加两单元审定句式族和段落常见结构，包含物主代词、地点谓语、换序、完整原句、礼貌请求等。已审定表达直接通过，模型不能推翻；所有36个阅读/写作步骤的示例均无需网络确认。
 - 阅读和短句/段落写作的未覆盖表达改用一次结构化语义判题。写作检查内容标准、核心语言与明确长度要求，校验逐项 ID、学生原文证据、严格布尔和判定一致性。正确文案由服务器按验证后的结果生成，不带模型臆造的强制改写。
 - **96 项后端测试通过**，新增17项覆盖截图作答、跨单元变体、语法/事实负例、段落替代表达、隐藏答案规则、一次模型判定、缺项、矛盾/重复/伪造证据、严格布尔、句数约束、额度/超时回退、未确认历史与独立完成，以及提问不预标为答错。
-- 使用现有 DeepSeek 配置做3次真实调用：书在 Schulrucksack 的合法表达、Mia entscheidet sich für 两件衣服均判对；Ich habe 14 Jahre alt. 的核心年龄结构被拒绝。调用受原有每日30次上限约束，不改上限、不记录真实学生答案或进度。结果在 artifacts/assessment-live.json；正向反馈随后改为服务器生成，以移除一次模型返回中没有必要的改进文字。
+- 使用现有 DeepSeek 配置做3次真实调用：书在 Schulrucksack 的合法表达、Mia entscheidet sich für 两件衣服均判对；Ich habe 14 Jahre alt. 的核心年龄结构被拒绝。调用受原有每日30次上限约束，不改上限、不记录真实学生答案或进度。结果在 artifacts/qa/reports/assessment-live.json；正向反馈随后改为服务器生成，以移除一次模型返回中没有必要的改进文字。
 - 浏览器在独立8039/9235环境复现两条截图：Mein Buch ist in meinem Rucksack. 和完整服装购物句都直接通过，显示绿色完成/继续与原文证据，不要求改成 im。还检查 AI 关闭时未覆盖的合法句子显示未确认、保留输入、不假报缺项，换用审定表达后可继续；无运行异常。
 - 前端构建与 ESLint 通过。代码、检查脚本、截图及测试目录均在 D 盘。参考 D:/web/praktikum-llm 的任务/证据/下一步 Prompt，未改动参考项目；未改变原账号、现有进度、历史答案或金币。
 - 本轮测试数据库和专用浏览器环境验证后清理。当前课程版本保持2，新增判断不重置进行中的新版任务。
 
-设计、标准与维护位置：ASSESSMENT.md。截图：artifacts/assessment-school-correct.png、assessment-clothing-correct.png、assessment-unconfirmed.png。真实请求检查需显式 python docs/qa-live-assessment.py --live，最多3次；不带参数不会调用。
+设计、标准与维护位置：ASSESSMENT.md。截图：artifacts/reviews/assessment/school-correct.png、assessment-clothing-correct.png、assessment-unconfirmed.png。真实请求检查需显式 python docs/qa-live-assessment.py --live，最多3次；不带参数不会调用。
 
 
 ## 2026-11-17：商店新增连帽常服
@@ -193,7 +193,7 @@
 - 场景等待改用思考、讲解改用摊手；地图推荐改用举指提示；词卡回忆时思考、展开后讲解。后端表情名称与服装ID保持兼容。
 - 前端生产构建、ESLint通过。使用8042/9238及 backend/.qa-data-mia-actions-v3 隔离环境验证五套服装的背包穿着、地图/场景/词卡同步、刷新保留、随机闭眼与恢复、讲解/提示动作；390/320px无横向溢出，无页面运行异常。原有240金币售价不变，换装不扣款。
 - 未调用教学LLM、未修改真实学生数据；生成原件移到D盘，专用数据库、浏览器环境和缓存验证后清理。
-- 完整提示词和最终参数：asset-prompts-mia-actions-v3.json；当前维护说明：ASSETS.md。逐格预览 artifacts/mia-{服装ID}-expressions.png；五套对照预览 artifacts/mia-outfits-actions-v3-overview.png。隔离验证结果和本轮检查脚本在 artifacts/mia-outfits-actions-v3/。
+- 完整提示词和最终参数：asset-prompts-mia-actions-v3.json；当前维护说明：ASSETS.md。逐格预览 artifacts/reviews/characters/mia-{服装ID}-expressions.png；五套对照预览 artifacts/reviews/characters/outfits-overview.png。隔离验证结果和本轮检查脚本在 artifacts/mia-outfits-actions-v3/。
 
 
 ## 2026-12-01：棒球训练服正式上架
@@ -203,3 +203,22 @@
 - 11项购物/衣橱测试通过。新增测试覆盖480定价、12个并发购买只扣一次、低余额重复购买幂等、换装保存、购买余额不足时状态不变，以及另一账号未拥有该服装。
 - 生产构建与ESLint通过；浏览器验证480价格、默认准备投球预览、660余额购买后180、重复请求不扣款、背包穿着、地图/场景/词卡同步、刷新保留、独立讲解/提示动作描述、随机眨眼、恢复默认校服、账号隔离、320/390px无横向溢出。无页面运行异常，12格正式显示比例已目视检查。
 - 使用8043/9239与D盘独立数据目录，AI关闭。未修改真实账号数据；专用服务、浏览器环境及验证缓存清理后保留截图。运行检查：docs/qa-baseball.mjs；素材与生成记录：docs/asset-prompts-baseball-uniform.json。
+
+
+## 2026-12-01：金币不足的双语购买气泡
+
+- 新增PurchaseNotice.jsx，在对应商品购买按钮上方显示“金币不足，暂时无法购买。”及“Du hast nicht genug Münzen.”，支持关闭、德语lang标记、屏幕阅读器提醒和按钮aria-describedby关联。
+- WardrobeView按当前库存快照预检余额；不足时不发起购买请求。WardrobeContext返回明确操作结果，后端余额不足409映射为同一气泡，其他请求错误保留原提示；后端扣款校验保持。
+- 构建、ESLint通过。独立8044/9240验证真实余额变化（页面660、服务器180）时的409提示，本地余额不足无额外POST、关闭后重试、失败不扣款/不发服装，以及桌面1440、390/320px气泡边界和无横向溢出。
+- 原qa-baseball.mjs购买、重试幂等、换装、地图/场景/词卡同步、刷新保留、眨眼、恢复默认和账号隔离回归通过。测试数据库、浏览器环境和缓存验证后清理，真实学生数据未修改。截图artifacts/reviews/shop/insufficient-coins.png、purchase-notice-390.png、purchase-notice-320.png。
+
+
+## 2026-12-01：第三单元 Freizeit 与 artifacts 整理
+
+- 新增运动公园全景与棒球、足球、乒乓球三个配套近景，内置image_gen生成，提示词为asset-prompts-unit3.json；暖橙主题、独立地图标签/焦点及Mia引导已接入。
+- 新增9个练习27小题：棒球场阅读训练公告/消息/时间安排，足球场猜运动/动作/器材，乒乓球区写爱好/邀请/周末约定。新增18个词卡目录项，复用Fußball、Bank原ID，主动收录去重保持。
+- 102项后端测试通过；构建和ESLint通过。新检查涵盖前两单元全部完成的解锁边界、合法短答/语序、错误事实、活动短语、段落缺项与错误时间、卡片映射及私有规则不外泄。旧第二单元测试固定到原餐厅末题，原课程版本仍为2。
+- 浏览器使用8045/9241、D盘独立数据库，关闭AI：完整完成9个练习/27步，验证地图1440/1920/2560/390/320无留白且按钮不重叠、锁定预览、镜头放大、第二次明确开始、阅读证据、猜词纠正、绿色继续按钮、写作缺项反馈与自由变体。
+- 验证卡库初始为空，主动收录20张不同词卡；本单元新增540金币，三单元累计收入1560，验证账号另购买棒球服480后余额1080。验证写作原文/第三单元位置记录、刷新恢复、前两单元主题与进度保留。无页面运行异常，未调用教学LLM、未修改真实学生数据。
+- 检查脚本：qa-unit3.mjs、seed-unit3-qa.py。保留截图artifacts/qa/unit3/。测试进程、独立数据库、浏览器环境与缓存已清理。
+- artifacts按designs、reviews、qa分类，保留关键服装/页面预览及原创棒球设定。删除109个过期草稿、正式素材重复副本和临时文件，约95.34MiB，目录约120.88MiB降为25.55MiB；清单和当前索引在artifacts/cleanup-manifest.json及artifacts/README.md。较早日志中未保留的过程截图已清理。
