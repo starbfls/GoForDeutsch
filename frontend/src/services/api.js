@@ -46,4 +46,10 @@ export const wardrobeApi = {
   purchase: (outfit_id) => api.post("/wardrobe/purchase", { outfit_id }),
 };
 
+export const companionApi = {
+  get: () => api.get("/companions"),
+  select: (companion_id) => api.post("/companions/select", { companion_id }),
+  story: (story_id) => api.post("/companions/stories", { story_id }),
+};
+
 export default api;

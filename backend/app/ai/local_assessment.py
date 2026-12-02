@@ -40,9 +40,9 @@ def local_result(step, state, answer, result, notice=None):
 def semantic_success(step, assessment, provider):
     """A correct verdict must never be accompanied by an invented correction."""
     if step["mode"] == "reading":
-        message = f"回答正确。这句与原文第 {assessment['focus_line']} 行的信息一致。"
+        message = f"啊，找到了！这句与原文第 {assessment['focus_line']} 行的信息一致。"
     elif "rubric" in step:
-        message = f"你完成了这次要求的 {len(assessment['criteria'])} 项信息，表达符合任务要求。"
+        message = f"写清楚啦！这次要求的 {len(assessment['criteria'])} 项信息都表达出来了。"
     else:
-        message = "这句完成了题目要求，信息和表达都正确。"
+        message = "嗯，这样就说清楚啦！这句的信息和表达都符合题目要求。"
     return {"message":message,"expression":"proud","strategy":"transfer","source":provider,"notice":None}

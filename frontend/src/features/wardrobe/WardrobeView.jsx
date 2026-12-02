@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, LockKeyhole, Shirt } from "lucide-react";
 import { useWardrobe } from "@/context/WardrobeContext";
+import CompanionCollection from "@/features/companion/CompanionCollection";
 import OutfitCard from "./OutfitCard";
 import "./wardrobe.css";
 
@@ -27,6 +28,7 @@ export default function WardrobeView({ game, shop = false }) {
     }
   };
   return <div className="wardrobe-view">
+    {!shop && <CompanionCollection game={game} />}
     {error && <div className="connection-error" role="alert"><span>{error}</span><button onClick={refresh}>重试</button></div>}
     {shop && !inventory.shop_unlocked ? <section className="shop-locked">
       <LockKeyhole size={32} /><h2>完成服装店，开启商店</h2>

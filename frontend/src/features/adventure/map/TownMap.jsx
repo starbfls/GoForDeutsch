@@ -6,11 +6,12 @@ import {
   Croissant,
   TreeDeciduous,
   GraduationCap,
-  Shirt, Headphones, UtensilsCrossed, CircleDot, Goal, Table2,
+  BookOpen, Music2, School, Shirt, Headphones, UtensilsCrossed, CircleDot, Goal, Table2,
 } from "lucide-react";
 import { WORLD, mapCamera, mapPoint } from "./camera";
 import { MAP_LOCATIONS } from "./locations";
 const PLACE_ICONS = {
+  classroom: School, library: BookOpen, musicroom: Music2,
   baseball: CircleDot, football: Goal, tabletennis: Table2,
   clothing: Shirt, electronics: Headphones, restaurant: UtensilsCrossed,
   bakery: Croissant,
@@ -60,7 +61,7 @@ export default function TownMap({ unit, scenes, travel, onSelect, available, bus
           const location = MAP_LOCATIONS[scene.id] || scene.map;
           const point = mapPoint(
             camera,
-            size.width < 340 && location.compact ? location.compact : location,
+            size.width < (unit?.id === "schulzeit" ? 650 : 340) && location.compact ? location.compact : location,
           );
           const PlaceIcon = PLACE_ICONS[scene.id];
           return (

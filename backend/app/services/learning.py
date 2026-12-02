@@ -13,6 +13,7 @@ from app.tutor import local_reply
 from app.services.card_collection import candidates
 from app.curriculum.card_links import GUESS_CARDS
 from app.curriculum.prerequisites import available
+from app.repositories.companions import CompanionRepository
 
 _locks = [Lock() for _ in range(64)]
 _requests = defaultdict(list)
@@ -53,6 +54,7 @@ def submit_turn(store, body, who):
             raise HTTPException(404, "这条练习已不在当前课程中。")
         if state.get("curriculum_version",1) < CURRENT_VERSION:
             raise HTTPException(409,"课程已更新，请重新进入练习，从新版第一题开始。")
+        state["companion_id"] = CompanionRepository(store).snapshot(who)["selected"]
         step_index = state["index"]
         step = mission["steps"][step_index]
         sid = step["id"]
@@ -100,6 +102,13 @@ def submit_turn(store, body, who):
             "attempt_count": state["attempts"].get(sid, 0), "hint_count": state["hints"].get(sid, 0),
             "feedback": {**tutor,"assessment":assessment},
         }
+        # Keep a small, learner-owned conversation window in the existing run.
+        # This is task context, never a new grading criterion or global memory.
+        state["recent_turns"] = [*state.get("recent_turns", []), {
+            "step_id": sid, "action": body.action,
+            "student": (body.question if body.action == "ask" else body.answer if body.action == "answer" else "")[:300],
+            "mia": tutor["message"][:500],
+        }][-4:]
         if not store.save(body.run_id, who, mission_id, state, body.revision, event=event):
             raise HTTPException(409, "任务状态已更新，请重新进入后继续。")
         offers = []

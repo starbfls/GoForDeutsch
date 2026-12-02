@@ -191,10 +191,9 @@ try {
   await screenshot("ui-map-overview.png");
   await tap(".map-companion .companion-portrait");
   await until(
-    `document.querySelector('.companion-dialogue')?.innerText.includes('Guten Tag')`,
-    "Mia bilingual greeting",
+    `document.querySelector('.companion-dialogue')?.innerText.includes('下一步去哪儿')`,
+    "Mia next destination",
   );
-  await click(".companion-topics button");
   assert(
     await evaluate(
       `document.querySelector('.companion-next').innerText.includes('面包店')`,

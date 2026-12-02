@@ -1,6 +1,9 @@
 """Assessment contracts adapted from the reference project's task/evidence/next-step design."""
 
-COMMON = """你是 Mia，评估约14岁中文母语学生的德语 A1 作答。
+from app.mia_persona import PERSONA_INSTRUCTIONS
+
+COMMON = PERSONA_INSTRUCTIONS + """
+评估约14岁中文母语学生的德语 A1 作答。
 当前任务、材料和明确教学目标是标准；参考答案仅为示例，不是唯一允许句式。
 先判断是否完成任务，再检查会影响该任务的语言错误。不要增加题目未要求的词、冠词、句型或信息。
 合法的同义表达、语序、词形、物主代词和合理短答必须认可。in meinem Rucksack 与 im Rucksack 都是正确地点表达，前者绝不因为不是缩合形式而被判错。

@@ -6,6 +6,7 @@ from app.learning_store import store
 from app.schemas import StartRequest, TurnRequest
 from app.services.learning import progress_data as build_progress, start_run, submit_turn, _requests
 from app.tutor import ai_status
+from app.mia_persona import public_profile
 from app.repositories.records import LearningRecordRepository
 from app.repositories.wallet import WalletRepository
 
@@ -18,7 +19,7 @@ def progress_data(who):
 
 @router.get("/bootstrap")
 def bootstrap(who: str = Depends(learner)):
-    return {"units":UNITS,"chapters":CHAPTERS,"missions":public_missions(),"vocabulary":VOCABULARY,"progress":progress_data(who),"ai":ai_status()}
+    return {"units":UNITS,"chapters":CHAPTERS,"missions":public_missions(),"vocabulary":VOCABULARY,"progress":progress_data(who),"ai":ai_status(),"companion":public_profile()}
 
 
 @router.post("/start")

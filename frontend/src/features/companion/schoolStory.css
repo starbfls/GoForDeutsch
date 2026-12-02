@@ -1,0 +1,37 @@
+.school-story {position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:24px;background:linear-gradient(transparent 20%,#36304755)}
+.story-portraits {display:flex;justify-content:center;align-items:flex-end;width:100%;gap:35px;min-height:0}
+.story-portraits .mia-portrait {width:clamp(170px,22vw,265px);max-width:43%;flex-shrink:0;transform-origin:bottom}
+.story-listening {filter:brightness(.83);transform:scale(.94)}
+.story-active {animation:story-enter .28s ease-out both}
+.story-message {position:relative;width:min(760px,100%);background:#fffefbf7;border:1px solid #d5cbe4;border-radius:14px;padding:22px 26px;box-shadow:0 6px 25px #30233b22}
+.story-title {display:block;color:#6b5b79;font-size:15px;margin-bottom:8px}
+.story-message strong {font-size:23px;color:#684e8e}
+.story-message p {font-size:20px;line-height:1.75;margin:10px 0 18px}
+.story-next {margin-left:auto;min-width:132px}
+.lesson-scene.has-story {min-height:620px}
+.story-replay {margin-top:8px}
+.companion-collection {margin-bottom:26px}
+.companion-collection > h2 {font-size:23px;margin-bottom:15px}
+.companion-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.companion-option {display:grid;grid-template-columns:110px 1fr;align-items:center;padding:15px;background:#fffefb;border:1px solid var(--line);border-radius:14px;min-width:0}
+.companion-option .mia-portrait {width:110px}
+.companion-option h3 {font-size:23px}
+.companion-option p {font-size:16px;line-height:1.6;margin:8px 0 12px;color:var(--muted)}
+.companion-option.is-selected {border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.companion-option button {font-size:17px}
+.sirin-reward {padding:18px;background:#eee7f6;border:1px solid #c8b7dd;border-radius:12px}
+.sirin-reward p {margin:8px 0 14px}
+@keyframes story-enter {from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:650px) {
+  .school-story {padding:12px}
+  .story-portraits {gap:6px}
+  .story-portraits .mia-portrait {width:155px;max-width:48%}
+  .story-message {padding:17px}
+  .story-message p {font-size:18px;line-height:1.7}
+  .lesson-scene.has-story {min-height:610px}
+  .companion-options {grid-template-columns:1fr}
+  .companion-option {grid-template-columns:95px 1fr}
+  .companion-option .mia-portrait {width:95px}
+}
+@media (prefers-reduced-motion:reduce) {.story-active{animation:none}}
+.reduce-motion .story-active{animation:none}

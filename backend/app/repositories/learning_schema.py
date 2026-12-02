@@ -4,6 +4,7 @@ import sqlite3
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from app.repositories.companions import SCHEMA as COMPANION_SCHEMA
 from app.curriculum import mission_by_id
 from app.repositories.records import touch_position
 from app.repositories.wallet import credit_mission
@@ -60,7 +61,7 @@ def initialize(db, path):
             db.backup(destination)
         finally:
             destination.close()
-    db.executescript(SCHEMA)
+    db.executescript(SCHEMA + COMPANION_SCHEMA)
     db.execute("BEGIN IMMEDIATE")
     applied = db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (VERSION,)).fetchone()
     columns = {row["name"] for row in db.execute("PRAGMA table_info(runs)")}

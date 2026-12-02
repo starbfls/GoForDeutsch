@@ -6,6 +6,7 @@ import {
   Layers,
   Map,
   Settings2,
+  CircleHelp,
 } from "lucide-react";
 import ProjectLogo from "@/components/ProjectLogo";
 export default function AdventureSidebar({ game }) {
@@ -16,6 +17,7 @@ export default function AdventureSidebar({ game }) {
     ["notebook", BookOpen, "学习记录", "记录"],
     ["backpack", Backpack, "背包"],
     ["shop", Store, "商店"],
+    ["qa", CircleHelp, "Q&A"],
   ];
   return (
     <aside className="adventure-sidebar">

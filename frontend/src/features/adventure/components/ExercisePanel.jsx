@@ -113,7 +113,7 @@ export default function ExercisePanel({ game }) {
             disabled={busy || Boolean(pending)}
           >
             <CircleHelp size={15} />
-            问问 Mia
+            问问 {game.companion.name}
           </button>
         </div>
         {askOpen && (
@@ -135,7 +135,7 @@ export default function ExercisePanel({ game }) {
                 disabled={busy || Boolean(pending)}
               />
               <button
-                aria-label="向 Mia 提问"
+                aria-label={"向 " + game.companion.name + " 提问"}
                 disabled={!question.trim() || busy || Boolean(pending)}
               >
                 <Send size={17} />

@@ -29,7 +29,7 @@ try {
  await until("document.querySelector('.map-companion .mia-portrait')?.dataset.outfit==='baseball-uniform'","selected costume retained");
  assert(await evaluate("document.querySelector('.adventure-app').dataset.theme==='orange'"),"orange theme");
  await tap(".companion-portrait");
- assert(await evaluate("document.querySelector('.companion-dialogue').innerText.includes('Freizeit')"),"unit-specific Mia greeting");
+ assert(await evaluate("document.querySelector('.companion-dialogue').innerText.includes('棒球场')"),"unit-specific Mia greeting");
  await click(".companion-close");
  for(const [width,height] of [[1440,1000],[1920,1080],[2560,1080],[390,844],[320,844]]){
   await send("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<650});

@@ -30,12 +30,12 @@ try {
   const blinked=await evaluate("new Promise(resolve=>{const p=document.querySelector('.map-companion .mia-portrait');let closed=false;const o=new MutationObserver(()=>{if(p.dataset.blink==='closed')closed=true;else if(closed){o.disconnect();resolve(true)}});o.observe(p,{attributes:true,attributeFilter:['data-blink']});setTimeout(()=>{o.disconnect();resolve(false)},10000)})");
   assert(blinked,"new outfit random blink closes and reopens");
   await click(".companion-portrait");
-  await until("Boolean(document.querySelector('.companion-topics'))","dialogue ready");
-  await evaluate("document.querySelectorAll('.companion-topics button')[1].click()");
-  assert(await evaluate("document.querySelector('.map-companion .mia-portrait').getAttribute('aria-label').includes('\u63e1\u7403\u8bb2\u89e3')"),"baseball explaining gesture label");
-  await evaluate("document.querySelectorAll('.companion-topics button')[0].click()");
-  assert(await evaluate("document.querySelector('.map-companion .mia-portrait').getAttribute('aria-label').includes('\u6084\u58f0\u63d0\u793a')"),"baseball hint gesture label");
+  await until("Boolean(document.querySelector('.companion-next'))","dialogue ready");
+  assert(await evaluate("document.querySelector('.map-companion .mia-portrait').dataset.expression==='ponder'"),"baseball hint gesture");
   await click(".companion-close");
+  await nav("Q&A", ".qa-layout");
+  assert(await evaluate("document.querySelector('.qa-mia-panel .mia-portrait').dataset.outfit==='baseball-uniform'&&document.querySelector('.qa-mia-panel .mia-portrait').dataset.expression==='talking'"),"Q&A reuses baseball explaining gesture");
+  await nav("学习地图", ".town-stage");
   await send("Page.reload");
   await until("document.querySelector('.map-companion .mia-portrait')?.dataset.outfit==='baseball-uniform'","reload retains outfit");
   await click('[data-chapter="bakery"]');

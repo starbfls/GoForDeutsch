@@ -42,7 +42,7 @@ try {
   }
   await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   await tap(".companion-portrait");
-  assert(await evaluate("document.querySelector('.companion-dialogue').innerText.includes('Einkaufen')"), "Mia unit-specific greeting");
+  assert(await evaluate("document.querySelector('.companion-dialogue').innerText.includes('服装店')"), "Mia unit-specific greeting");
   await click(".companion-close");
 
   await tap('[data-chapter="electronics"]');

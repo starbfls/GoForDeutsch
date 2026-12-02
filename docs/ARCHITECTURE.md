@@ -21,7 +21,7 @@
 ## 后端
 
 - `app/curriculum/`：单元和场景目录、三场景课程、词汇、答案规范化与公开课程目录；原有任务 ID 保持稳定。
-- `app/curriculum/units.py`：单元、场景顺序和简短标题；`mnemonics.py`：26 个词条的记忆联想与例句翻译。
+- `app/curriculum/units.py`：单元、场景顺序和简短标题；`mnemonics.py`：第一单元词条的记忆联想与例句翻译。
 - `app/dependencies.py`：访客与登录用户身份。
 - `app/schemas.py`：请求字段与允许的操作。
 - `app/routers/learning.py`：学习接口，转发到执行服务。
@@ -107,3 +107,14 @@ ai/local_assessment.py 区分不正确与尚未确认；learning.py 保存未确
 curriculum/freizeit_metadata.py、baseball.py、sports.py、tabletennis.py分别管理新单元元数据和三种题型；freizeit_words.py及freizeit_cards.py管理词卡。__init__.py只注册课程模块，CURRENT_VERSION保持2。prerequisites.py按单元序号检查所有前置单元，不再仅特殊处理第二单元；已完成和已开始任务仍兼容。
 
 地图与场景继续复用已有镜头、任务面板和保存接口；暖橙主题放在theme.css，地图位置在locations.js，本单元Mia话语独立在freizeitDialogue.js。服装、钱包、学习事件和卡库继续走原账户数据库，无需新增配置或迁移。验证截图默认集中到artifacts/qa/latest，可用GFD_QA_ARTIFACT_DIR按单元指定目录。
+
+
+## 第四单元与可选学习伙伴
+
+Schulzeit沿用每单元三种题型、九个练习的结构。schooltime_reading/library/music各自编写题目；schulzeit_metadata/words/cards管理元数据、词汇和主动收录映射。新增单元不提升CURRENT_VERSION，因此进行中的v2任务不会重置。
+
+CompanionRepository在原SQLite内读取真实通关结果判断Sirin是否解锁，仅允许完成三个音乐教室练习的账号选择Sirin。companion_preferences与companion_stories启动时自动加表，独立于Mia的wardrobe_preferences；切换角色不改变服装归属和余额。HTTP请求仅接收companion_id或story_id，身份继续使用现有learner依赖。故事确认不代表通关，也不能解锁角色。
+
+CompanionContext处理当前账号状态、失效请求和变更；Mia组件保留兼容入口，character参数可指定剧情NPC，显式outfit始终预览Mia。sirinAppearance维护独立图集和动作标签；共用眨眼钩子，闭眼帧有单独水平位置校正。SchoolStory/useSchoolStory在开始学习前显示短对话，脚本独立于学习hook，首次介绍和两个场景故事都保存已读状态。背包中的CompanionCollection提供免费伙伴切换。
+
+services/learning在每次真实提交时从服务器伙伴偏好读取当前身份，companion_persona只替换角色说话指令；辅导、阅读与写作共用原有评估契约，人物不能改变判断标准、金币或解锁。原来的Mia人物文件继续作为Mia事实来源。Q&A与脚本故事不调用模型。

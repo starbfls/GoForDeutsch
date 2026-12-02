@@ -9,6 +9,7 @@ from app.routers import auth as auth_router
 from app.routers import learning as learning_router
 from app.routers import flashcards as flashcard_router
 from app.routers import wardrobe as wardrobe_router
+from app.routers import companions as companion_router
 
 app = FastAPI(
     title="GoForDeutsch API",
@@ -32,6 +33,7 @@ app.include_router(flashcard_router.router)
 app.include_router(flashcard_router.router, prefix="/api")
 
 app.include_router(wardrobe_router.router, prefix="/api")
+app.include_router(companion_router.router, prefix="/api")
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 if (FRONTEND / "assets").is_dir():
@@ -52,7 +54,7 @@ def health():
 
 @app.get("/{path:path}", include_in_schema=False)
 def frontend_route(path: str):
-    if path.startswith(("api/", "auth/", "learning/", "flashcards/", "wardrobe/")):
+    if path.startswith(("api/", "auth/", "learning/", "flashcards/", "wardrobe/", "companions/")):
         raise HTTPException(404, "Not found")
     if path == "favicon.svg" and (FRONTEND / "favicon.svg").is_file():
         return FileResponse(FRONTEND / "favicon.svg")

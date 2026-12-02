@@ -9,6 +9,7 @@ export default function AdventureHeader({ game, user, logout }) {
     lesson: game.activeUnit?.title,
     backpack: "背包",
     shop: "商店",
+    qa: "Q&A",
   };
   return (
     <header className="adventure-topbar">
@@ -31,7 +32,6 @@ export default function AdventureHeader({ game, user, logout }) {
             disabled={game.busy}
             onClick={() => {
               logout();
-              game.navigate("town");
             }}
             title="退出登录"
           >

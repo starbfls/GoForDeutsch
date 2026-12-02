@@ -44,19 +44,20 @@
 .companion-dialogue {
   position: relative;
   margin-bottom: 22px;
-  width: 360px;
+  width: 300px;
   max-width: calc(100vw - 250px);
   border: 1px solid #bed0b9;
   border-radius: 13px;
-  padding: 24px 22px 18px;
+  padding: 19px 18px 14px;
   background: #fffef8f7;
   color: #233f2e;
   box-shadow: 0 6px 22px #23422c24;
   pointer-events: auto;
 }
+.companion-dialogue > strong { display: block; margin-bottom: 7px; font-size: 17px; }
 .companion-dialogue p {
-  font-size: 18px;
-  line-height: 1.85;
+  font-size: 17px;
+  line-height: 1.7;
   margin-right: 12px;
 }
 .companion-close {
@@ -193,3 +194,5 @@
     padding: 14px;
   }
 }
+
+[data-theme] .map-companion .companion-next { background: transparent; color: var(--green); }

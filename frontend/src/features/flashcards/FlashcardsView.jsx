@@ -53,7 +53,7 @@ export default function FlashcardsView({ game }) {
           />
         )}
       </div>
-      <aside className="flashcard-mia" aria-label="Mia">
+      <aside className="flashcard-mia" aria-label={game.companion.name}>
         {miaOpen && (
           <p className="flashcard-mia-note" aria-live="polite">
             {deck.finished
@@ -69,7 +69,7 @@ export default function FlashcardsView({ game }) {
         )}
         <button
           className="flashcard-mia-button"
-          aria-label="和单词卡旁的 Mia 聊聊"
+          aria-label={"和单词卡旁的 " + game.companion.name + " 聊聊"}
           aria-expanded={miaOpen}
           onClick={() => setMiaOpen(!miaOpen)}
         >

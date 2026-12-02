@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useCompanion } from "@/context/CompanionContext";
+import useSchoolStory from "@/features/companion/useSchoolStory";
 import { useWardrobe } from "@/context/WardrobeContext";
 import { learningApi } from "@/services/api";
 import { sceneGuide, completionDialogue } from "@/features/companion/dialogue";
@@ -10,6 +12,7 @@ const pause = (duration) =>
 
 export default function useAdventure(user) {
   const wardrobe = useWardrobe();
+  const companion = useCompanion();
   const [unitId, setUnitId] = useState(() => localStorage.getItem("gfd-unit:" + (user?.username || "guest")) || "kennenlernen");
   const [page, setPage] = useState("town");
   const [data, setData] = useState(null);
@@ -37,6 +40,7 @@ export default function useAdventure(user) {
   const [travel, setTravel] = useState(null);
   const inflight = useRef(false);
   const loadVersion = useRef(0);
+  const sessionVersion = useRef(0);
   const load = useCallback(async () => {
     const version = ++loadVersion.current;
     setLoading(true);
@@ -52,10 +56,17 @@ export default function useAdventure(user) {
       if (version === loadVersion.current) setLoading(false);
     }
   }, []);
+  const invalidateSession = useCallback(() => {
+    loadVersion.current++;
+    sessionVersion.current++;
+  }, []);
   useEffect(() => {
     const timer = setTimeout(load, 0);
-    return () => clearTimeout(timer);
-  }, [load, user]);
+    return () => {
+      clearTimeout(timer);
+      invalidateSession();
+    };
+  }, [load, invalidateSession]);
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(""), 5000);
@@ -69,16 +80,18 @@ export default function useAdventure(user) {
     setFeedback(null);
     setAskOpen(false);
   };
-  const start = async (chosen) => {
+  const startActual = async (chosen) => {
     if (inflight.current || !chosen) return;
     const destination = data.chapters.find(
       (item) => item.id === chosen.chapter_id,
     );
     if (!destination) return;
+    const session = sessionVersion.current;
     inflight.current = true;
     setBusy(true);
     try {
       const { data: result } = await learningApi.start(chosen.id);
+      if (session !== sessionVersion.current) return;
       setRun(result);
       if (result.progress) setProgress(result.progress);
       setUnitId(chosen.unit_id);
@@ -90,14 +103,32 @@ export default function useAdventure(user) {
       setExpression(destination.expression);
       setPage("lesson");
     } catch (err) {
-      setToast(friendlyError(err));
+      if (session === sessionVersion.current) setToast(friendlyError(err));
     } finally {
-      inflight.current = false;
-      setBusy(false);
+      if (session === sessionVersion.current) {
+        inflight.current = false;
+        setBusy(false);
+      }
     }
   };
+  const schoolStory = useSchoolStory({
+    companion, startActual, notify: setToast,
+    prepare: (chosen) => {
+      if (inflight.current) return false;
+      setScene(data.chapters.find((item) => item.id === chosen.chapter_id));
+      setUnitId(chosen.unit_id);
+      setMission(chosen);
+      setRun(null);
+      setPending(null);
+      resetInputs();
+      setPage("lesson");
+      return true;
+    },
+  });
+  const start = (chosen) => { if (!inflight.current) return schoolStory.start(chosen); };
   const enterScene = async (destination) => {
     if (inflight.current || !destination) return;
+    const session = sessionVersion.current;
     inflight.current = true;
     setBusy(true);
     const fromMap = page === "town";
@@ -108,23 +139,27 @@ export default function useAdventure(user) {
     image.src = destination.image;
     try {
       if (fromMap && animate) await pause(950);
+      if (session !== sessionVersion.current) return;
       setUnitId(destination.unit_id);
       setRun(null);
       setMission(null);
       setScene(destination);
       setPending(null);
       resetInputs();
-      setSpeech(sceneGuide(destination.id).welcome);
+      setSpeech(sceneGuide(destination.id, companion.id).welcome);
       setExpression("smile");
       setPage("lesson");
     } finally {
-      inflight.current = false;
-      setBusy(false);
-      setTravel(null);
+      if (session === sessionVersion.current) {
+        inflight.current = false;
+        setBusy(false);
+        setTravel(null);
+      }
     }
   };
   const turn = async (action) => {
     if (!run || inflight.current || pending) return;
+    const session = sessionVersion.current;
     inflight.current = true;
     setBusy(true);
     setFeedback(null);
@@ -142,6 +177,7 @@ export default function useAdventure(user) {
         answer,
         question,
       });
+      if (session !== sessionVersion.current) return;
       setSpeech(result.tutor.message);
       setExpression(result.tutor.expression);
       setProgress(result.progress);
@@ -154,15 +190,17 @@ export default function useAdventure(user) {
         strategy: result.tutor.strategy,
         assessment: result.assessment,
       });
-      if (result.completed) void wardrobe.refresh();
+      if (result.completed) { void wardrobe.refresh(); void companion.refresh(); }
       if (result.correct) setPending(result);
       else setRun(result);
       setQuestion("");
     } catch (err) {
-      setToast(friendlyError(err));
+      if (session === sessionVersion.current) setToast(friendlyError(err));
     } finally {
-      inflight.current = false;
-      setBusy(false);
+      if (session === sessionVersion.current) {
+        inflight.current = false;
+        setBusy(false);
+      }
     }
   };
   const advance = () => {
@@ -201,6 +239,7 @@ export default function useAdventure(user) {
   };
   const navigate = (target) => {
     if (busy) return;
+    schoolStory.clear();
     setPage(target);
     setRun(null);
     setScene(null);
@@ -221,6 +260,7 @@ export default function useAdventure(user) {
     navigate("town");
   };
   return {
+    companion, story: schoolStory.story, nextStory: schoolStory.next,
     activeUnit, unitMissions, unitScenes, unitCompleted, selectUnit,
     page,
     data,

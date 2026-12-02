@@ -11,6 +11,7 @@ import NotebookView from "@/features/adventure/views/NotebookView";
 import LessonView from "@/features/adventure/views/LessonView";
 import FlashcardsView from "@/features/flashcards/FlashcardsView";
 import WardrobeView from "@/features/wardrobe/WardrobeView";
+import HelpView from "@/features/companion/HelpView";
 import "./Adventure.css";
 export default function Adventure() {
   const { user, logout } = useAuth();
@@ -22,6 +23,7 @@ export default function Adventure() {
     notebook: "学习记录",
     backpack: "背包",
     shop: "商店",
+    qa: "Q&A",
     lesson: game.scene?.de,
   }[game.page];
   return (
@@ -32,7 +34,7 @@ export default function Adventure() {
         <main className="adventure-content" aria-busy={game.busy}>
           <div className="page-heading">
             <h1>{title}</h1>
-            {game.page !== "lesson" && game.page !== "cards" && (
+            {game.page !== "lesson" && game.page !== "cards" && game.page !== "qa" && (
               <UnitSelector units={game.data?.units} value={game.activeUnit?.id || "kennenlernen"} onChange={game.selectUnit} />
             )}
           </div>
@@ -44,7 +46,6 @@ export default function Adventure() {
                 <button
                   onClick={() => {
                     logout();
-                    setTimeout(game.load, 0);
                   }}
                 >
                   以访客进入
@@ -67,6 +68,7 @@ export default function Adventure() {
             )}{" "}
             {game.page === "backpack" && <WardrobeView game={game} />}
             {game.page === "shop" && <WardrobeView game={game} shop />}
+            {game.page === "qa" && <HelpView game={game} />}
             {game.page === "lesson" && game.scene && <LessonView game={game} />}
           </div>
         </main>

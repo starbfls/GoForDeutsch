@@ -9,6 +9,10 @@ from .restaurant import MISSIONS as RESTAURANT
 from .baseball import MISSIONS as BASEBALL
 from .sports import MISSIONS as SPORTS
 from .tabletennis import MISSIONS as TABLETENNIS
+from .schooltime_reading import MISSIONS as SCHOOLTIME
+from .schooltime_library import MISSIONS as LIBRARY
+from .schooltime_music import MISSIONS as MUSIC
+from .schulzeit_words import VOCABULARY as SCHULZEIT_WORDS
 from .freizeit_words import VOCABULARY as FREIZEIT_WORDS
 from .shopping_words import VOCABULARY as SHOPPING_WORDS
 from .vocabulary import VOCABULARY as WORDS
@@ -19,9 +23,10 @@ from .mnemonics import MEMORY
 VOCABULARY = [{**word,"unit_id":"kennenlernen","mnemonic":MEMORY[word["id"]][0],"example_zh":MEMORY[word["id"]][1]} for word in WORDS]
 VOCABULARY += [{**word,"unit_id":"einkaufen"} for word in SHOPPING_WORDS]
 VOCABULARY += [{**word,"unit_id":"freizeit"} for word in FREIZEIT_WORDS]
+VOCABULARY += [{**word,"unit_id":"schulzeit"} for word in SCHULZEIT_WORDS]
 CURRENT_VERSION = 2
 MISSIONS=[]
-for chapter, lessons in zip(CHAPTERS, [BAKERY,PARK,SCHOOL,CLOTHING,ELECTRONICS,RESTAURANT,BASEBALL,SPORTS,TABLETENNIS]):
+for chapter, lessons in zip(CHAPTERS, [BAKERY,PARK,SCHOOL,CLOTHING,ELECTRONICS,RESTAURANT,BASEBALL,SPORTS,TABLETENNIS,SCHOOLTIME,LIBRARY,MUSIC]):
     for lesson in lessons:
         for step in lesson["steps"]:
             enrich(lesson["id"], step)

@@ -2,6 +2,7 @@
 from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from app import tutor
+from app.companion_persona import instructions_for
 from app.curriculum import normalize
 from .assessment_prompts import WRITING
 from .local_assessment import local_assessment, local_result, writing_counts, semantic_success
@@ -27,7 +28,7 @@ def evaluate_writing(step, state, answer, budget_store):
     counts = writing_counts(answer)
     rubric = step.get("rubric", {})
     limits_ok = counts["sentence_count"] >= rubric.get("min_sentences", 1) and counts["word_count"] <= rubric.get("max_words", 150)
-    reply, notice = tutor.request_json(WRITING, {
+    reply, notice = tutor.request_json(instructions_for(WRITING,state), {
         "task": step["prompt"], "question": step["german"], "brief": step.get("brief"),
         "answer": answer, "reference_example": step["example"],
         "reference_alternatives": step.get("answers", []),
@@ -36,6 +37,7 @@ def evaluate_writing(step, state, answer, budget_store):
         "actual_counts": counts, "length_ok": limits_ok,
         "attempt_count": state["attempts"].get(step["id"], 0),
         "previous_help": state["hints"].get(step["id"], 0),
+        "recent_turns": state.get("recent_turns", [])[-4:],
     }, WritingReply, budget_store)
     if reply is not None:
         expected = {item["id"] for item in required}

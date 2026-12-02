@@ -12,7 +12,7 @@ export default function SceneLanding({ game }) {
   return (
     <aside className="scene-start-panel" aria-label="场景入口">
       <h2>{game.scene.location}</h2>
-      <p>{sceneGuide(game.scene.id).goal}</p>
+      <p>{sceneGuide(game.scene.id, game.companion.id).goal}</p>
       {!available && (
         <p className="scene-locked">
           <LockKeyhole size={18} />

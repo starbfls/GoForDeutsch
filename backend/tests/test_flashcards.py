@@ -99,7 +99,7 @@ class ReviewTests(unittest.TestCase):
             self.assertEqual(word['unit_id'],next(scene['unit_id'] for scene in CHAPTERS if scene['id']==word['chapter_id']))
 
     def test_all_catalog_identifiers_are_unique_and_prerequisites_ordered(self):
-        self.assertEqual(len(CHAPTERS),9)
+        self.assertEqual(len(CHAPTERS),12)
         self.assertEqual(len({m['id'] for m in MISSIONS}),len(MISSIONS))
         self.assertEqual(len({w['id'] for w in VOCABULARY}),len(VOCABULARY))
         for index,mission in enumerate(MISSIONS):

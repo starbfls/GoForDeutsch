@@ -13,7 +13,7 @@ from app.learning_store import LearningStore
 store=LearningStore(directory/"learning.sqlite3")
 owner="guest:"+sys.argv[1]
 for mission in MISSIONS:
-    if mission["unit_id"]=="freizeit":
+    if mission["unit_id"] not in {"kennenlernen","einkaufen"}:
         continue
     run_id,state=store.start(owner,mission["id"])
     state.update(index=3,completed=True,evidence=[{"step_id":s["id"],"skill":s["skill"],"independent":True,"attempts":1,"hints":0} for s in mission["steps"]])

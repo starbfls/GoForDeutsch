@@ -1,0 +1,57 @@
+.qa-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  align-items: start;
+}
+.qa-mia-panel {
+  position: sticky;
+  top: 24px;
+  text-align: center;
+  padding: 18px 0;
+}
+.qa-mia-panel .mia-portrait { width: 220px; max-width: 100%; margin: 0 auto; }
+.qa-mia-copy h2 { font-size: 24px; color: var(--green); }
+.qa-mia-copy p { margin-top: 6px; color: var(--muted); font-size: 16px; }
+.qa-content { min-width: 0; }
+.qa-answer {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 14px;
+  padding: 25px 28px;
+  scroll-margin-block: 20px;
+}
+.qa-speaker { color: var(--green); font-size: 16px; font-weight: 650; }
+.qa-answer h2 { margin: 7px 0 15px; font-size: 24px; line-height: 1.5; }
+.qa-answer p { font-size: 18px; line-height: 1.85; }
+.qa-answer p + p { margin-top: 12px; }
+.qa-topics { margin-top: 26px; display: grid; gap: 24px; }
+.qa-topics h2 { font-size: 18px; margin-bottom: 12px; }
+.qa-topic-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.qa-topic-buttons button {
+  background: #fffefa;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 14px;
+  color: var(--ink);
+  font-size: 16px;
+  text-align: left;
+}
+.qa-topic-buttons button:hover { border-color: var(--green); }
+.qa-topic-buttons button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+@media (max-width: 1150px) {
+  .qa-layout { grid-template-columns: 180px minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 650px) {
+  .qa-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .qa-mia-panel { position: static; display: flex; align-items: center; gap: 12px; padding: 0; text-align: left; }
+  .qa-mia-panel .mia-portrait { width: 95px; margin: 0; flex-shrink: 0; }
+  .qa-mia-copy h2 { font-size: 22px; }
+  .qa-answer { padding: 19px 18px; }
+  .qa-answer h2 { font-size: 22px; }
+  .qa-answer p { font-size: 17px; }
+  .qa-topic-buttons { gap: 8px; }
+  .qa-topic-buttons button { padding: 9px 11px; font-size: 15px; }
+}
