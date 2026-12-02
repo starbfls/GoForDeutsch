@@ -1,3 +1,4 @@
+import useTextInsertion from "../hooks/useTextInsertion";
 import VocabularyIcon from "@/components/VocabularyIcon";
 import { Check, RotateCcw } from "lucide-react";
 export default function AnswerInput({ game, step }) {
@@ -12,6 +13,8 @@ export default function AnswerInput({ game, step }) {
     pending,
     turn,
   } = game;
+  const maxLength = step.max_length || 300;
+  const { inputRef, insert } = useTextInsertion(text, setText, maxLength);
   const hasAnswer = Boolean(text.trim());
   return (
     <>
@@ -90,10 +93,11 @@ export default function AnswerInput({ game, step }) {
             你的德语回答
           </label>
           <textarea
+            ref={inputRef}
             id="german-answer"
             value={text}
             onChange={(event) => setText(event.target.value)}
-            maxLength={step.max_length || 300}
+            maxLength={maxLength}
             rows={step.mode === "writing" ? 4 : 2}
             className={
               step.mode === "writing"
@@ -115,7 +119,8 @@ export default function AnswerInput({ game, step }) {
               <button
                 type="button"
                 key={letter}
-                onClick={() => setText(text + letter)}
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => insert(letter)}
                 disabled={busy || Boolean(pending)}
               >
                 {letter}
