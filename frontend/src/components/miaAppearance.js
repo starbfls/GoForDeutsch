@@ -1,3 +1,5 @@
+import atlasSpriteStyle from "./atlasSpriteStyle.js";
+import { BLUETENFEST_APPEARANCE } from "./bluetenfestAppearance.js";
 // All outfits share the approved 12-frame action layout (4 columns, 3 rows).
 const IMAGE_REVISION = "actions-v3-20261201";
 
@@ -15,6 +17,7 @@ function appearance(id, blinkX = 0, zoom = 1) {
 export const MIA_APPEARANCE = appearance("school-uniform", 3.046);
 
 export const OUTFIT_APPEARANCES = {
+  bluetenfest: BLUETENFEST_APPEARANCE,
   "baseball-uniform": {
     ...appearance("baseball-uniform", 3.046, 1.1),
     labels: {
@@ -57,12 +60,5 @@ export const MIA_EXPRESSIONS = {
 
 export function miaSpriteStyle(name, outfit = "school-uniform") {
   const selected = OUTFIT_APPEARANCES[outfit] || MIA_APPEARANCE;
-  const [x, y] = MIA_EXPRESSIONS[name].cell;
-  const [offsetX, offsetY] = selected.offsets[name] || [0, 0];
-  return {
-    transform: `scale(${selected.zoom}) translate(${offsetX}%, ${offsetY}%)`,
-    backgroundImage: `url("${selected.image}")`,
-    backgroundSize: `${selected.columns * 100}% ${selected.rows * 100}%`,
-    backgroundPosition: `${(x / (selected.columns - 1)) * 100}% ${(y / (selected.rows - 1)) * 100}%`,
-  };
+  return atlasSpriteStyle(name, selected, MIA_EXPRESSIONS[name].cell);
 }

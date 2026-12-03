@@ -3,7 +3,7 @@ import { useAuth } from "./AuthContext";
 import { wardrobeApi } from "@/services/api";
 import { friendlyError } from "@/features/adventure/catalog";
 const WardrobeContext = createContext(null);
-const EMPTY = { equipped: "school-uniform", shop_unlocked: false, unlock_completed: 0, unlock_total: 3, catalog: [], wallet: { balance: 0 } };
+const EMPTY = { equipped: "school-uniform", equipped_by_character: { mia: "school-uniform", sirin: "sirin-default" }, character_unlocked: { mia: true, sirin: false }, shop_unlocked: false, unlock_completed: 0, unlock_total: 3, catalog: [], wallet: { balance: 0 } };
 
 export function WardrobeProvider({ children }) {
   const { user, loading } = useAuth();

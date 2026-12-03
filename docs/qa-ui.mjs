@@ -161,10 +161,10 @@ try {
     "no adventure slogans",
   );
   for (const asset of [
-    "town-panorama.png",
-    "bakery-unit1.png",
-    "park-unit1.png",
-    "school-unit1.png",
+    "units/kennenlernen/map.png",
+    "units/kennenlernen/scenes/bakery.png",
+    "units/kennenlernen/scenes/park.png",
+    "units/kennenlernen/scenes/school.png",
     "characters/mia/school-uniform.png",
   ])
     assert(

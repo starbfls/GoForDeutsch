@@ -46,7 +46,7 @@
 
 - frontend/src/features/companion/：MapCompanion.jsx（地图点击对话）、dialogue.js（中德混合欢迎、进度建议、场景观察与完成反馈）、companion.css（伙伴交互样式）。这些对话不发起模型请求。
 - SceneStage.jsx 组合场景背景、Mia 与对话；SceneLanding.jsx 单独负责第二次点击的练习入口；已有 SceneTasks.jsx 负责练习内的任务选择。
-- town-panorama.png 为内置图片工具参考用户新图片重画的明亮 3:1 插画（2172×724）。地图相机保持比例铺满视口，直接使用整张图的归一化坐标。locations.js 分别配置地点按钮、镜头焦点与窄屏紧凑位置，不改任务或用户数据。
+- units/kennenlernen/map.png 为内置图片工具参考用户新图片重画的明亮 3:1 插画（2172×724）。地图相机保持比例铺满视口，直接使用整张图的归一化坐标。locations.js 分别配置地点按钮、镜头焦点与窄屏紧凑位置，不改任务或用户数据。
 
 
 ## 学习记录与 金币钱包
@@ -115,6 +115,19 @@ Schulzeit沿用每单元三种题型、九个练习的结构。schooltime_readin
 
 CompanionRepository在原SQLite内读取真实通关结果判断Sirin是否解锁，仅允许完成三个音乐教室练习的账号选择Sirin。companion_preferences与companion_stories启动时自动加表，独立于Mia的wardrobe_preferences；切换角色不改变服装归属和余额。HTTP请求仅接收companion_id或story_id，身份继续使用现有learner依赖。故事确认不代表通关，也不能解锁角色。
 
-CompanionContext处理当前账号状态、失效请求和变更；Mia组件保留兼容入口，character参数可指定剧情NPC，显式outfit始终预览Mia。sirinAppearance维护独立图集和动作标签；共用眨眼钩子，闭眼帧有单独水平位置校正。SchoolStory/useSchoolStory在开始学习前显示短对话，脚本独立于学习hook，首次介绍和两个场景故事都保存已读状态。背包中的CompanionCollection提供免费伙伴切换。
+CompanionContext处理当前账号状态、失效请求和变更；Mia组件保留兼容入口，character参数可指定剧情NPC，显式outfit按服装所属角色预览。sirinAppearance维护独立图集和动作标签；共用眨眼钩子，闭眼帧有单独水平位置校正。SchoolStory/useSchoolStory在开始学习前显示短对话，脚本独立于学习hook，首次介绍和两个场景故事都保存已读状态。背包中的CompanionCollection提供免费伙伴切换。
 
 services/learning在每次真实提交时从服务器伙伴偏好读取当前身份，companion_persona只替换角色说话指令；辅导、阅读与写作共用原有评估契约，人物不能改变判断标准、金币或解锁。原来的Mia人物文件继续作为Mia事实来源。Q&A与脚本故事不调用模型。
+
+
+## 多角色衣橱与两套新增服装
+
+wardrobe_catalog.py为每件服装标明character；默认字典包含Mia校服和Sirin原版。repositories/wardrobe_state.py负责资格、所有权和各角色穿着快照，wardrobe.py在同一事务中进行解锁校验、扣款和装备。Sirin资格直接复用SIRIN_MISSIONS，不能通过客户端伪造。新表character_wardrobe_preferences按learner/character_id保存Sirin偏好，Mia原表和equipped响应保留，新客户端使用equipped_by_character。
+
+WardrobeView提供角色筛选，OutfitCard显式指定人物预览，Mia组件根据当前伙伴和对应角色的穿着选择图集。购买不自动改变学习伙伴；Mia和Sirin换装互不覆盖。Sirin蓝色开衫240金币，Mia花间茶会720金币。atlasSpriteStyle.js统一图集网格、比例及宽动作取景，服装差异集中在sirinAppearance.js和bluetenfestAppearance.js，原图保持一套一张。帮助页说明同步支持两个角色。
+
+两套新服装不改变课程、教学角色事实、评分、解锁或金币奖励。SQLite只增补一张偏好表，无需新增配置；正式启动器会使用已重建的前端dist。
+
+## 素材分类
+
+正式地图和场景按 frontend/public/assets/units/<单元ID>/{map.png,scenes/} 分组；角色图集在 public/assets/characters/<角色>/；唯一 Logo 原图在 src/assets/branding/logo.png，由组件与 favicon 共用。单元路径由后端课程元数据提供，CSS 中的默认地图同步引用。目录清单与维护规则见 [ASSETS.md](ASSETS.md)，迁移校验记录见 asset-reorganization.json。

@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { send, evaluate, until, click, screenshot, assert, errors, base, socket } from "./qa-cdp.mjs";
 const owner=crypto.randomUUID();
-const logoDigest=createHash("sha256").update(await readFile(resolve("frontend/src/assets/logo.png"))).digest("hex");
+const logoDigest=createHash("sha256").update(await readFile(resolve("frontend/src/assets/branding/logo.png"))).digest("hex");
 execFileSync(resolve("backend/venv/Scripts/python.exe"),["-B",resolve("docs/seed-wardrobe-qa.py"),owner],{env:process.env});
 const item='[data-outfit-card="pink-cardigan"]';
 const nav=async(label,selector)=>{await click(`button[aria-label="${label}"]`);await until(`Boolean(document.querySelector(${JSON.stringify(selector)}))`,label);};

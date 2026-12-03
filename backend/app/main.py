@@ -56,8 +56,6 @@ def health():
 def frontend_route(path: str):
     if path.startswith(("api/", "auth/", "learning/", "flashcards/", "wardrobe/", "companions/")):
         raise HTTPException(404, "Not found")
-    if path == "favicon.svg" and (FRONTEND / "favicon.svg").is_file():
-        return FileResponse(FRONTEND / "favicon.svg")
     if "." not in path and (FRONTEND / "index.html").is_file():
         return FileResponse(FRONTEND / "index.html")
     raise HTTPException(404, "Not found")

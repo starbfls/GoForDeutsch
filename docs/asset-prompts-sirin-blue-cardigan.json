@@ -1,0 +1,26 @@
+{
+  "outfit_id": "sirin-blue-cardigan",
+  "character": "sirin",
+  "price": 240,
+  "name": "蓝色开衫",
+  "tool": "built-in imagegen",
+  "references": {
+    "target": "frontend/public/assets/characters/sirin/default.png",
+    "costume": "C:/Users/wanyt/AppData/Local/Temp/codex-clipboard-62a738db-b0a6-4e0d-b61c-120183781e04.png"
+  },
+  "prompt": "Use case: identity-preserve / costume variant. Edit IMAGE 1, the existing Sirin twelve-expression sprite atlas. IMAGE 2 is ONLY the new clothing reference. Preserve IMAGE 1 character identity, fourteen-year-old youthful face, fair light peach skin, long straight blue-black hair, neat princess half-up side braids, blue eyes, facial expressions, body proportions, hand/finger gestures, books/bookmark props, head directions, and exact twelve poses. Change ONLY her CLOTHING to match IMAGE 2 throughout all 12 figures: a neatly fitted royal/cobalt blue CARDIGAN with simple round blue buttons, full straight sleeves and narrow cuffs, a white high-neck vertically pleated and ruffled inner blouse, a delicate dark narrow scalloped neckline edge, a thin emerald/teal-green ribbon tied at the collar with two slender hanging tails; high-waisted DARK CHARCOAL/NAVY skirt with small subtle gold waist fasteners, no white pleated skirt and no wide silver-buckle belt. The green thin ribbon and dark skirt must be plainly consistent in all twelve frames, even in poses partially covered by books. Do not copy the single reference image's pose or neutral expression into other cells. The atlas MUST retain the same 4 equal columns, 3 equal rows, row-major ordering, portrait canvas 1182x1330, consistent character scale and transparent gutters of IMAGE 1. Frame 1 and 2 form a blink pair: exactly the same head, hair, shoulder, book, hand silhouette and position; only eyelids change. Row1: (1) default gentle smile holding closed book low with both hands, (2) same pose eyes closed, (3) looking upward thoughtfully with open book, (4) book under one arm and small explaining hand gesture. Row2: (5) happy eyes-closed laugh, hands behind back, (6) offering open hand gently forward, (7) small V sign and happy smile, opposite arm resting across waist, (8) one-eye wink hugging closed book. Row3: (9) surprised O-mouth catching/slightly lifting closed book with both hands, (10) gentle approving nod with low open hand, (11) open book with raised bookmark hint, (12) soft reassuring smile with one hand lightly touching opposite forearm. Keep the approved calm-but-warm personality. Preserve readable hands and book shapes, not a generic new pose set. Clean professional Japanese anime game line art with crisp cel shading matching IMAGE 1. Each figure fully inside its cell including long hair, elbows, props and fingertips. Comfortable blank gutters between cells, no neighbors touching. GENUINE transparent alpha, no background, glow, floor shadows, border, letters, labels, numbers, signature, decorative sparkles or watermark. Exactly 12 figures, not 11 or 13.",
+  "expression_order": [
+    "smile",
+    "blink",
+    "thinking",
+    "talking",
+    "happy",
+    "encourage",
+    "celebrate",
+    "wink",
+    "surprised",
+    "proud",
+    "ponder",
+    "focus"
+  ]
+}

@@ -16,17 +16,17 @@
   },
   {
     "key": "bakery_scene",
-    "file": "bakery-unit1.png",
+    "file": "units/kennenlernen/scenes/bakery.png",
     "prompt": "Use case: illustration-story. The reference is the town map for the SAME learning unit. Match its architecture, restrained cream/ochre plaster, terracotta, muted sage and olive colors, precise pencil outlines, matte watercolor/gouache paper texture and believable proportions. Professional clear environment illustration for fourteen-year-old learners, not a children's fantasy. Wide 3:2 landscape, crisp intentional objects, coherent perspective, natural daylight. No people, letters, logos, UI, labels, watermark, decorative sparkle or invented writing. Leave the left-middle foreground reasonably quiet for a character portrait. Interior of the exact small ochre bakery with red-and-cream striped awning shown in the reference. Eye-level view of a clean wooden service counter, shallow baskets of round bread rolls, simple loaves and pretzels on shelves behind it. A window on right shows the red/cream awning edge and a glimpse of the village stone path. Cream plaster walls, muted sage window frame, warm daylight, very little clutter. The scene should feel connected to the map building, a real small German bakery rather than a magical shop."
   },
   {
     "key": "park_scene",
-    "file": "park-unit1.png",
+    "file": "units/kennenlernen/scenes/park.png",
     "prompt": "Use case: illustration-story. The reference is the town map for the SAME learning unit. Match its architecture, restrained cream/ochre plaster, terracotta, muted sage and olive colors, precise pencil outlines, matte watercolor/gouache paper texture and believable proportions. Professional clear environment illustration for fourteen-year-old learners, not a children's fantasy. Wide 3:2 landscape, crisp intentional objects, coherent perspective, natural daylight. No people, letters, logos, UI, labels, watermark, decorative sparkle or invented writing. Leave the left-middle foreground reasonably quiet for a character portrait. Ground-level view inside the exact park shown on the reference's right side. Recognizable white-barked birch trees, oval pond on right, curving light gravel path, a simple well-constructed wooden bench next to a birch and a modest wooden picnic table toward lower right with a small basket. School's cream facade and terracotta roof glimpsed in background. Open grass in foreground. Keep the same pond, trees, bench materials and calm daylight as the map; vegetation as broad painterly masses, not repetitive decorative flowers."
   },
   {
     "key": "school_scene",
-    "file": "school-unit1.png",
+    "file": "units/kennenlernen/scenes/school.png",
     "prompt": "Use case: illustration-story. The reference is the town map for the SAME learning unit. Match its architecture, restrained cream/ochre plaster, terracotta, muted sage and olive colors, precise pencil outlines, matte watercolor/gouache paper texture and believable proportions. Professional clear environment illustration for fourteen-year-old learners, not a children's fantasy. Wide 3:2 landscape, crisp intentional objects, coherent perspective, natural daylight. No people, letters, logos, UI, labels, watermark, decorative sparkle or invented writing. Leave the left-middle foreground reasonably quiet for a character portrait. Interior classroom inside the exact cream-and-ochre rectangular school on the reference map. Two rows of orderly paired wooden desks and well-constructed chairs, tall regular windows on right, large plain green chalkboard at back with NO writing, cream plaster and muted sage lower wall, simple shelf with books and one plant. A red-tiled village roof is visible through a window. Clearly drawn straight architectural lines, light gouache texture, restrained detail. The camera leaves space for a character in the left foreground; no floating or warped furniture."
   }
 ]

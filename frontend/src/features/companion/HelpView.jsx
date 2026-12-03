@@ -11,7 +11,7 @@ export default function HelpView({ game }) {
   }));
   const learningTopics = LEARNING_TOPICS.map((topic) =>
     topic.id === "wardrobe" && game.companion.id === "sirin"
-      ? { ...topic, paragraphs: [topic.paragraphs[0], "商店里的服装目前属于 Mia，可以在背包为她更换。切换回来时，她会继续穿你选的那一套。"] }
+      ? { ...topic, paragraphs: [topic.paragraphs[0], "Mia 和我现在各有自己的服装。商店里先选角色，再购买服装；到背包换装。两个人的穿着会分别保留，切换学习伙伴不会丢失已选服装。"] }
       : topic);
   const groups = [
     { title: "学习与关卡", topics: learningTopics },

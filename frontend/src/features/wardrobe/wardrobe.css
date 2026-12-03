@@ -56,3 +56,7 @@
   background:transparent;
 }
 .purchase-notice-close:hover {background:#eddbbe}
+
+.wardrobe-characters {display:flex;gap:8px;margin:0 0 22px}
+.wardrobe-characters button {min-width:88px;padding:10px 20px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:18px}
+.wardrobe-characters button[aria-pressed="true"] {background:var(--green);border-color:var(--green);color:white}

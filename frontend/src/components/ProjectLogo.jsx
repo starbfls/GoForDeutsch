@@ -1,4 +1,4 @@
-import logo from "@/assets/logo.png";
+import logo from "@/assets/branding/logo.png";
 import "./projectLogo.css";
 
 export default function ProjectLogo({ className = "" }) {

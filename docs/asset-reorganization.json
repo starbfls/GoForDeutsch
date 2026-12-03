@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-02",
+  "moved": [
+    {
+      "from": "frontend/public/assets/town-panorama.png",
+      "to": "frontend/public/assets/units/kennenlernen/map.png",
+      "bytes": 3710553,
+      "sha256": "8546bce92589e084331e2a5f841860ed5e6571601c28a61ceee99d385a52ed65"
+    },
+    {
+      "from": "frontend/public/assets/bakery-unit1.png",
+      "to": "frontend/public/assets/units/kennenlernen/scenes/bakery.png",
+      "bytes": 3001637,
+      "sha256": "6f6e70b7135be6fdacfa899f7eee65749c0959514be9b617ff8e3f019a6db33f"
+    },
+    {
+      "from": "frontend/public/assets/park-unit1.png",
+      "to": "frontend/public/assets/units/kennenlernen/scenes/park.png",
+      "bytes": 3481504,
+      "sha256": "430db0744ec4d8cc04911f813d33f989e2829ab90b1977c05a68455052958461"
+    },
+    {
+      "from": "frontend/public/assets/school-unit1.png",
+      "to": "frontend/public/assets/units/kennenlernen/scenes/school.png",
+      "bytes": 2571288,
+      "sha256": "51b6b32251c396efb88fe0381bc83a118f1aceefea48bf038ebdc319c1696090"
+    },
+    {
+      "from": "frontend/public/assets/mall-unit2.png",
+      "to": "frontend/public/assets/units/einkaufen/map.png",
+      "bytes": 2788427,
+      "sha256": "1435fc9c8fddc200d0c5be23b4e7a64b7227fbfa6c221ff227053d70478f46f3"
+    },
+    {
+      "from": "frontend/public/assets/clothing-unit2.png",
+      "to": "frontend/public/assets/units/einkaufen/scenes/clothing.png",
+      "bytes": 2436224,
+      "sha256": "ad23c369b5671cc8aa9d0aec49d31700355f2a8c2777731c0eb54c8c7cd5be27"
+    },
+    {
+      "from": "frontend/public/assets/electronics-unit2.png",
+      "to": "frontend/public/assets/units/einkaufen/scenes/electronics.png",
+      "bytes": 2280755,
+      "sha256": "d0706b406cabd13aec7662e9da4363e632d1ce2d9632997fb0116eef64fac7c8"
+    },
+    {
+      "from": "frontend/public/assets/restaurant-unit2.png",
+      "to": "frontend/public/assets/units/einkaufen/scenes/restaurant.png",
+      "bytes": 2780158,
+      "sha256": "73ac2c4cde260fe4b2024ea78a58f72c61157173ef8a3626590d6f4b650a9364"
+    },
+    {
+      "from": "frontend/public/assets/sportpark-unit3.png",
+      "to": "frontend/public/assets/units/freizeit/map.png",
+      "bytes": 3264575,
+      "sha256": "aa4f660788dbad526a980d9415e345863371f2196e4cbd09eaf0e8b90b7adaca"
+    },
+    {
+      "from": "frontend/public/assets/baseball-unit3.png",
+      "to": "frontend/public/assets/units/freizeit/scenes/baseball.png",
+      "bytes": 3413351,
+      "sha256": "66e596dc2557d0d93edd8814086ef2fe7036406d2d6ada11ad2c87288fc60c76"
+    },
+    {
+      "from": "frontend/public/assets/football-unit3.png",
+      "to": "frontend/public/assets/units/freizeit/scenes/football.png",
+      "bytes": 3530193,
+      "sha256": "c0136351d7633009fb87adf6baa0e97c559bb25b3576f530aad2b57197f60bc9"
+    },
+    {
+      "from": "frontend/public/assets/tabletennis-unit3.png",
+      "to": "frontend/public/assets/units/freizeit/scenes/tabletennis.png",
+      "bytes": 3347223,
+      "sha256": "2ea73c62e00bb40196cb5a31abce0bf7d4d4a0a3fe7344df723deb1f01273282"
+    },
+    {
+      "from": "frontend/public/assets/schoolhall-unit4.png",
+      "to": "frontend/public/assets/units/schulzeit/map.png",
+      "bytes": 2536558,
+      "sha256": "475d9b4cfdffdc8d2d7490e7c978195660497e1cf78e5c3e5cc8a8c6024200ec"
+    },
+    {
+      "from": "frontend/public/assets/classroom-unit4.png",
+      "to": "frontend/public/assets/units/schulzeit/scenes/classroom.png",
+      "bytes": 2497459,
+      "sha256": "3e2abd82acf99931e57e4461da608a961db876755a864485ca9f85ee10ad2770"
+    },
+    {
+      "from": "frontend/public/assets/library-unit4.png",
+      "to": "frontend/public/assets/units/schulzeit/scenes/library.png",
+      "bytes": 2479293,
+      "sha256": "91df99d62c567d832aa41fa968ae6028d0913e53095e12e51e5a1b28c87b2d44"
+    },
+    {
+      "from": "frontend/public/assets/music-unit4.png",
+      "to": "frontend/public/assets/units/schulzeit/scenes/musicroom.png",
+      "bytes": 2471189,
+      "sha256": "28108e4f39b71f2d9977c346c12415015c8f13ad754983f15fb8fa88fbd7f004"
+    },
+    {
+      "from": "frontend/src/assets/logo.png",
+      "to": "frontend/src/assets/branding/logo.png",
+      "bytes": 2689362,
+      "sha256": "e2551b0e0720455f4b562f9858950c1260cbf569d5d152a89fbb0089ef2178ab"
+    }
+  ],
+  "archived": [
+    {
+      "from": "frontend/src/assets/background.png",
+      "to": "artifacts/archive/unused-assets/background.png",
+      "bytes": 1704133,
+      "sha256": "c920539c3868741c553d681d11dfb393c3ccbdf6c5342ec96e8ca4963217e2eb"
+    }
+  ],
+  "removed": [
+    {
+      "path": "frontend/public/favicon.svg",
+      "bytes": 9522,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "reason": "Unused Vite template icon; the application uses the original logo PNG."
+    }
+  ],
+  "updated_references": [
+    "frontend/index.html",
+    "frontend/src/components/ProjectLogo.jsx",
+    "frontend/src/features/auth/auth.css",
+    "frontend/src/features/adventure/styles/map.css",
+    "backend/app/curriculum/freizeit_metadata.py",
+    "backend/app/curriculum/schulzeit_metadata.py",
+    "backend/app/curriculum/units.py",
+    "docs/ARCHITECTURE.md",
+    "docs/asset-prompts-bright-v4.json",
+    "docs/asset-prompts-panorama.json",
+    "docs/asset-prompts-ui3.json",
+    "docs/asset-prompts-unit2.json",
+    "docs/asset-prompts-unit3.json",
+    "docs/ASSETS.md",
+    "docs/qa-cardigan-branding.mjs",
+    "docs/qa-ui.mjs",
+    "docs/VALIDATION.md",
+    "backend/app/main.py"
+  ]
+}
