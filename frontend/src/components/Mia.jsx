@@ -17,6 +17,7 @@ export default function Mia({ expression = "smile", className = "", outfit, char
   const name = Object.hasOwn(MIA_EXPRESSIONS, expression) ? expression : "smile";
   const blink = useMiaBlink(name === "smile");
   const frame = blink ? "blink" : name;
+
   return (
     <div className={"mia-portrait " + className} role="img"
       aria-label={sirin ? sirinLabel(name) : appearance.labels?.[name] || MIA_EXPRESSIONS[name].label}
@@ -27,4 +28,5 @@ export default function Mia({ expression = "smile", className = "", outfit, char
         style={sirin ? sirinSpriteStyle(frame, appearance.id) : miaSpriteStyle(frame, appearance.id)} />
     </div>
   );
+
 }

@@ -5,6 +5,7 @@
 .cache/
 .npm/
 .eslintcache
+
 *.tsbuildinfo
 
 # Test and coverage output
